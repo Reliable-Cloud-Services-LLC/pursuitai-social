@@ -43,7 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Branch tip at job start, not the SHA this run was created with.
+      # A run queued behind award-posts is hours old by the time it
+      # checks out (2026-12-16, run 49732300130, SHA 948625c).
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -67,7 +72,16 @@ jobs:
       pending_sha256: ${{ steps.review.outputs.pending_sha256 }}
       has_pending: ${{ steps.review.outputs.has_pending }}
     steps:
+      # ref, not the run's SHA. This run can sit in the award-posts queue
+      # for hours (cancel-in-progress: false) while an earlier publish
+      # waits on approval. Checkout then defaults to the SHA from run
+      # creation. On 2026-12-16 that was 948625c: prepare re-queued three
+      # awards the earlier publish had just posted, and the push rebased
+      # into a modify/delete on content/awards_pending.json (5ae2e8a
+      # deletes it after posting).
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -109,6 +123,10 @@ jobs:
 
       - name: Commit the award queue
         env:
+          # The queue was built from this checkout. If an award file moved
+          # on the branch before this push, do not rebase that queue onto
+          # it — start a new run. Publish's log commit must not set this.
+          AWARD_PREPARE_STALE_GUARD: "1"
           PUSH_FAILURE_HINT: >-
             awards_pending.json is what the publish job reads. Re-dispatch
             once the branch is clean.

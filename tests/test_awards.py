@@ -1291,6 +1291,46 @@ def test_force_is_refused_in_ci(tmp_path, monkeypatch, quiet_model):
 
 # ---------- workflow and docs ----------
 
+def _awards_workflow():
+    return open(os.path.join(ROOT, ".github", "workflows", "awards.yml")).read()
+
+
+def _awards_job(name):
+    text = _awards_workflow()
+    start = text.index(f"\n  {name}:\n")
+    rest = text[start + 1:]
+    nxt = re.search(r"\n  [A-Za-z0-9_-]+:\n", rest)
+    if not nxt:
+        return text[start:]
+    return text[start:start + 1 + nxt.start()]
+
+
+def _checkout_step(job_text):
+    marker = "uses: actions/checkout@v4"
+    i = job_text.index(marker)
+    rest = job_text[i:]
+    nxt = rest.find("\n      - ")
+    return rest if nxt < 0 else rest[:nxt]
+
+
+def test_award_jobs_checkout_the_branch_tip_not_the_run_sha():
+    """2026-12-16, run 49732300130. It was created at 948625c and queued
+    behind award-posts until an earlier publish finished. prepare and
+    dry-run checked out with no ref, so actions/checkout used that
+    morning's SHA and prepare rebuilt a queue the publish had just
+    posted. Publish already passed ref: the branch name, which is the
+    tip at job start. The other two jobs have to do the same. The
+    stale-queue guard belongs on prepare's commit only — publish must
+    still be able to push the post log."""
+    for name in ("dry-run", "prepare", "publish"):
+        step = _checkout_step(_awards_job(name))
+        assert "          ref: ${{ github.ref_name }}" in step, name
+    prepare = _awards_job("prepare")
+    assert 'AWARD_PREPARE_STALE_GUARD: "1"' in prepare
+    assert "AWARD_PREPARE_STALE_GUARD" not in _awards_job("publish")
+    assert "AWARD_PREPARE_STALE_GUARD" not in _awards_job("dry-run")
+
+
 def test_awards_workflow_is_its_own_queue():
     text = open(os.path.join(ROOT, ".github", "workflows", "awards.yml")).read()
     assert "content/awards_pending.json" in text
