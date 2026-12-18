@@ -86,6 +86,21 @@ class LayoutOverflow(Exception):
     """Copy ran past the CTA bar. Fail rather than post a broken card."""
 
 
+# Award cards only. A long legal name at the standard square headline
+# (72px) wraps to four lines and, once the agency and summary are under
+# it, runs into the CTA. Topic cards are written to fit at the standard
+# size and still fail closed — this floor is not a general shrink-to-fit.
+# 40px stays bolder and larger than the 34px body, so the recipient still
+# reads as the headline rather than another line of the subtitle.
+AWARD_HEADLINE_FLOOR = 40
+# Air the stat chip keeps above the CTA, on the 1080px square. The chip
+# already sits 30px under the body; clearing the bar by less than that
+# reads as the chip resting on the bar. A long name often has one size
+# that clears by a handful of pixels and a size one step down that wraps
+# to fewer lines and opens a real gap. Require the gap, and take that step.
+AWARD_CTA_GAP = 40
+
+
 # Element order for a staged reveal. motion.py animates these; a static
 # card draws them all at once.
 REVEAL_ORDER = ("brand", "chip", "headline", "body", "stat", "cta")
@@ -104,7 +119,62 @@ def _fade(colour, alpha):
     return tuple(colour[:3]) + (a,)
 
 
-def render_card(topic, brand, size=(1080, 1350), out_path=None, reveal=None):
+def _copy_fits(draw, topic, w, h, headline_px):
+    """True when headline and body at `headline_px` clear the CTA bar
+    by `AWARD_CTA_GAP`.
+
+    Same wrap, line height, and chrome as `render_card`. A word wider
+    than the column does not fit at this size; a smaller size may.
+    """
+    s = min(w, h) / 1080.0
+    pad = int(84 * s)
+    max_w = w - 2 * pad
+    head_f = _font(int(headline_px))
+    body_px = int(40 * s) if h > w else int(34 * s)
+    body_f = _font(body_px, bold=False)
+    head_lines = _wrap(draw, topic.get("headline") or "", head_f, max_w)
+    body_lines = _wrap(draw, topic.get("body") or "", body_f, max_w)
+    for line in head_lines:
+        if not _fits(draw, line, head_f, max_w):
+            return False
+    for line in body_lines:
+        if not _fits(draw, line, body_f, max_w):
+            return False
+    y = pad + (int(150 * s) if h > w else int(120 * s))
+    y += int(120 * s)
+    y += len(head_lines) * int(head_f.size * 1.16)
+    y += int(36 * s)
+    y += len(body_lines) * int(body_f.size * 1.42)
+    y += int(30 * s)
+    content_bottom = y + int(84 * s)
+    return content_bottom + int(AWARD_CTA_GAP * s) <= h - int(150 * s)
+
+
+def award_headline_px(topic, size=None):
+    """Largest headline size at or below the standard that clears the CTA
+    by `AWARD_CTA_GAP`.
+
+    Award cards are square, so the standard size is 72px (the `h > w`
+    branch in `render_card` is the taller 4:5, which awards do not use).
+    Returns None when even `AWARD_HEADLINE_FLOOR` cannot keep that gap,
+    or a single word is still wider than the column. The caller can
+    shorten the body and ask again; this function does not rewrite the copy.
+    """
+    w, h = size or brand.size("square")
+    s = min(w, h) / 1080.0
+    standard = int(84 * s) if h > w else int(72 * s)
+    floor = int(AWARD_HEADLINE_FLOOR * s)
+    if floor > standard:
+        floor = standard
+    draw = ImageDraw.Draw(Image.new("RGB", (max(w, 1), max(h, 1))))
+    for px in range(standard, floor - 1, -1):
+        if _copy_fits(draw, topic, w, h, px):
+            return px
+    return None
+
+
+def render_card(topic, brand, size=(1080, 1350), out_path=None, reveal=None,
+                headline_px=None):
     w, h = size
     # Scale by the CONSTRAINING dimension, not the width. Scaling on width
     # alone gave a 1600x900 card 1.48x sizing inside 0.83x the height, so
@@ -149,9 +219,13 @@ def render_card(topic, brand, size=(1080, 1350), out_path=None, reveal=None):
     d.text((pad + int(24 * s), cy + int(13 * s)), chip_txt, font=chip_f,
            fill=_fade(WHITE, rv["chip"]))
 
-    # headline
+    # headline. headline_px is an award-card override; topic cards omit it
+    # and stay on the standard size.
     y += int(120 * s)
-    head_f = _font(int(84 * s) if h > w else int(72 * s))
+    if headline_px:
+        head_f = _font(int(headline_px))
+    else:
+        head_f = _font(int(84 * s) if h > w else int(72 * s))
     for line in _wrap(d, topic["headline"], head_f, w - 2 * pad):
         if not _fits(d, line, head_f, w - 2 * pad):
             raise LayoutOverflow(
@@ -235,10 +309,21 @@ def render_award_card(topic, brand_info, out_path):
     """1:1 award card. Same gradient, type, and chips as every other card.
 
     LinkedIn's native feed ratio is square. The copy in `topic` is the
-    award's own facts; this function does not choose them.
+    award's own facts; this function does not choose them. A long
+    recipient name keeps that headline and steps the type down until the
+    stat chip clears the CTA by `AWARD_CTA_GAP`. Copy that still will not
+    fit at `AWARD_HEADLINE_FLOOR` raises LayoutOverflow so the caller can
+    drop the summary and try again — the dollars are not promoted into
+    the headline.
     """
-    return render_card(topic, brand_info, size=brand.size("square"),
-                       out_path=out_path)
+    size = brand.size("square")
+    px = award_headline_px(topic, size)
+    if px is None:
+        raise LayoutOverflow(
+            f"{topic.get('id')} award headline does not fit at "
+            f"{size[0]}x{size[1]} even at {AWARD_HEADLINE_FLOOR}px")
+    return render_card(topic, brand_info, size=size, out_path=out_path,
+                       headline_px=px)
 
 
 def render_all(calendar_path=None, out_dir=None):

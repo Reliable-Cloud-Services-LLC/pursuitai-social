@@ -67,9 +67,10 @@ What this will not do:
     still posts. It does not claim the winner beat other bidders.
   * Drop a row because `generated_unique_award_id` is empty. FPDS can
     publish the page before USAspending has that id.
-  * Post more than three a day. The caption and the card lead with the
-    greater of obligation and ceiling. A ceiling is "valued at up to".
-    An obligation is "obligated".
+  * Post more than three a day. The caption and the card's stat chip lead
+    with the greater of obligation and ceiling. The card headline is the
+    recipient, including when that legal name is long. A ceiling is
+    "valued at up to". An obligation is "obligated".
   * Publish by itself. --prepare writes content/awards_pending.json and
     stops. The awards workflow parks on the social-publish environment,
     the same human gate as the daily post, with its own file so it cannot
@@ -526,18 +527,21 @@ def _clip(text, limit):
 def card_topic(award, short=False):
     """The fields render_card draws. Facts only, and short enough to fit.
 
-    The eyebrow is TASK ORDER or CONTRACT AWARD. The chip leads with the
-    same dollars as the caption: "Up to $…" for a ceiling, "$… obligated"
-    for an obligation. render_card uppercases the eyebrow.
+    The eyebrow is TASK ORDER or CONTRACT AWARD. The headline is the
+    recipient, including when the legal name is long — the dollar amount
+    stays in the chip, never promoted over the company. The chip leads
+    with the same dollars as the caption: "Up to $…" for a ceiling,
+    "$… obligated" for an obligation. render_card uppercases the eyebrow.
+
+    `short` drops the summary and keeps the awarding agency as the
+    subtitle. That is the overflow fallback: a long name still needs the
+    headline, and the summary is the line that can give the space back.
     """
-    amount, _kind = captions._lead_amount(award)
     stat = captions.lead_stat(award)
+    headline = " ".join((award.get("recipient_name") or "").split())
     if short:
-        headline = captions.format_dollars(amount) if amount is not None else ""
-        body = _clip(
-            f"{award['recipient_name']}. {award['awarding_agency']}.", 120)
+        body = _clip(award.get("awarding_agency") or "", 120)
     else:
-        headline = _clip(award["recipient_name"], 80)
         summary = captions.clean_summary(award.get("summary"))
         body = award["awarding_agency"]
         if summary:
@@ -563,23 +567,29 @@ def _card_ok(topic):
 
 
 def render_award(award, brand, out_path):
-    """Draw the square card. Returns the topic that was drawn, or None."""
-    topic = card_topic(award)
-    if not _card_ok(topic):
-        topic = card_topic(award, short=True)
-    if not _card_ok(topic):
-        return None
-    try:
-        cards.render_award_card(topic, brand, out_path)
-    except cards.LayoutOverflow:
-        topic = card_topic(award, short=True)
+    """Draw the square card. Returns the topic that was drawn, or None.
+
+    The recipient stays the headline. `render_award_card` steps that type
+    down when the square canvas is short. If the summary still will not
+    clear the CTA at the smallest headline, it is dropped and the agency
+    line is tried alone. A card that cannot be drawn without overlapping
+    the CTA, or that fails the content rules, is not written.
+    """
+    tried = None
+    for short in (False, True):
+        topic = card_topic(award, short=short)
         if not _card_ok(topic):
-            return None
+            continue
+        signature = (topic["headline"], topic["body"], topic["stat"])
+        if signature == tried:
+            continue
+        tried = signature
         try:
             cards.render_award_card(topic, brand, out_path)
         except cards.LayoutOverflow:
-            return None
-    return topic
+            continue
+        return topic
+    return None
 
 
 def _append_jsonl(path, row):
