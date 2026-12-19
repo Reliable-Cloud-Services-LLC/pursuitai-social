@@ -17,6 +17,7 @@ import re
 import sys
 
 import pytest
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "engine"))
@@ -558,6 +559,125 @@ def test_award_card_renders_square(tmp_path, quiet_model):
     assert img.size == (1080, 1080)
     assert os.path.getsize(out) > 10_000
     assert compliance.check_rendered(topic) == []
+
+
+# The 2026-12-18 Credence task order. At the standard 72px headline the
+# legal name wraps to four lines, the summary makes four more, and the
+# square card used to overflow and swap the dollar amount into the
+# headline. The name has to stay the headline.
+CREDENCE_NAME = "CREDENCE MANAGEMENT SOLUTIONS LIMITED LIABILITY COMPANY"
+CREDENCE_SUMMARY = (
+    "The Department of Justice, Federal Bureau of Prisons, awarded a task "
+    "order to Credence Management Solutions Limited Liability Company for "
+    "information technology and cybersecurity support services. The task "
+    "order, signed on November 13, 2026, carries an obligation of "
+    "approximately $2.39 million and runs through March 15, 2027.\n\n"
+    "The work involves professional program management and support in "
+    "computer systems design. The task order was competed among small "
+    "businesses certified under the 8(a) Business Development Program and "
+    "represents a four-month extension of existing cybersecurity support "
+    "services."
+)
+
+
+def credence(**over):
+    row = award(
+        id="c8799f66-afcc-4c5e-b99b-dd59a73f5edc",
+        slug="credence-doj",
+        url="https://pursuitai.net/awards/credence-doj",
+        recipient_name=CREDENCE_NAME,
+        awarding_agency="JUSTICE, DEPARTMENT OF",
+        piid="15BPCC27F00000026",
+        parent_award_piid="75N98119D00015",
+        obligation=2_390_876.29,
+        ceiling=2_390_876.29,
+        is_task_order=True,
+        summary=CREDENCE_SUMMARY,
+        naics_code="541512",
+        generated_unique_award_id="CONT_AWD_15BPCC27F00000026",
+    )
+    row.update(over)
+    return row
+
+
+def _rendered_award(row, tmp_path, name="card.png"):
+    """The topic render_award drew, or a failure if the card overflowed."""
+    out = str(tmp_path / name)
+    try:
+        topic = awards.render_award(awards.normalize_item(row), branded(), out)
+    except cards.LayoutOverflow as exc:
+        pytest.fail(f"award card overflowed: {exc}")
+    assert topic is not None, "award card was not drawn"
+    assert topic["headline"] == row["recipient_name"]
+    assert not topic["headline"].startswith("$")
+    assert Image.open(out).size == (1080, 1080)
+    assert os.path.getsize(out) > 10_000
+    assert compliance.check_rendered(topic) == []
+    return topic
+
+
+def test_a_normal_award_keeps_the_standard_headline_size(tmp_path, quiet_model):
+    """Shrinking is only for names that do not fit. Acme still draws at 72px."""
+    topic = awards.card_topic(awards.normalize_item(award()))
+    assert topic["headline"] == "Acme Federal Solutions LLC"
+    assert cards.award_headline_px(topic) == 72
+    out = str(tmp_path / "acme.png")
+    img = cards.render_award_card(topic, branded(), out)
+    assert img.size == (1080, 1080)
+    assert compliance.check_rendered(topic) == []
+
+
+def test_credence_company_name_stays_the_headline(tmp_path, quiet_model):
+    """PIID 15BPCC27F00000026. The company is the headline, not the dollars."""
+    topic = _rendered_award(credence(), tmp_path, "credence.png")
+    assert topic["feature"] == "Task order"
+    assert topic["stat"] == "$2,390,876.29 obligated"
+    assert topic["body"].startswith("JUSTICE, DEPARTMENT OF")
+    # The summary still fits once the headline steps down, so it stays.
+    assert "Federal Bureau of Prisons" in topic["body"]
+    short = awards.card_topic(awards.normalize_item(credence()), short=True)
+    assert short["headline"] == CREDENCE_NAME
+    assert short["body"] == "JUSTICE, DEPARTMENT OF"
+    px = cards.award_headline_px(topic)
+    assert cards.AWARD_HEADLINE_FLOOR <= px < 72
+    draw = ImageDraw.Draw(Image.new("RGB", (1080, 1080)))
+    assert cards._copy_fits(draw, topic, 1080, 1080, px)
+    assert not cards._copy_fits(draw, topic, 1080, 1080, px + 1)
+    # The size the fitter chose is the size that actually draws.
+    cards.render_award_card(topic, branded(), str(tmp_path / "credence-again.png"))
+
+
+def test_a_longer_recipient_name_stays_the_headline(tmp_path, quiet_model):
+    """Longer than Credence, and still the headline, with no overflow."""
+    longer = (CREDENCE_NAME
+              + " INTERNATIONAL STRATEGIC HOLDINGS AND ASSOCIATES GROUP")
+    assert len(longer) > len(CREDENCE_NAME)
+    topic = _rendered_award(
+        credence(recipient_name=longer, slug="longer-name", id="longer-name"),
+        tmp_path, "longer.png")
+    assert "2,390,876.29" in topic["stat"]
+    assert cards.award_headline_px(topic) >= cards.AWARD_HEADLINE_FLOOR
+    # One step larger would sit on the CTA. The fitter must not pick it.
+    px = cards.award_headline_px(topic)
+    draw = ImageDraw.Draw(Image.new("RGB", (1080, 1080)))
+    assert not cards._copy_fits(draw, topic, 1080, 1080, px + 1)
+
+
+def test_an_even_longer_name_drops_the_summary_not_the_company(
+        tmp_path, quiet_model):
+    """Past the point where the summary can stay. The dollars stay in the chip."""
+    very = (
+        "THE NORTHWESTERN CREDENCE MANAGEMENT SOLUTIONS LIMITED LIABILITY "
+        "COMPANY OF THE UNITED STATES AND ITS AFFILIATED INTERNATIONAL "
+        "HOLDINGS GROUP FEDERAL SYSTEMS PARTNERS"
+    )
+    assert len(very) > len(CREDENCE_NAME)
+    topic = _rendered_award(
+        credence(recipient_name=very, slug="very-long", id="very-long"),
+        tmp_path, "very.png")
+    assert topic["body"] == "JUSTICE, DEPARTMENT OF"
+    assert topic["stat"] == "$2,390,876.29 obligated"
+    assert cards.award_headline_px(topic) >= cards.AWARD_HEADLINE_FLOOR
 
 
 def test_task_order_card_badge_leads_with_the_ceiling(tmp_path, quiet_model):
