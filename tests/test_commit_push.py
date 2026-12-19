@@ -248,6 +248,246 @@ def test_a_missing_pathspec_is_not_swallowed_by_one_git_add():
     assert 'git add -A -- "$@" || true' not in script
 
 
+STALE_AWARD_MSG = (
+    "develop moved during award prepare (award files changed upstream); "
+    "start a new run with Run workflow, not Re-run jobs."
+)
+AWARD_PREPARE_GUARD = {"AWARD_PREPARE_STALE_GUARD": "1"}
+
+
+def assert_not_mid_rebase(repo):
+    merge = git(repo, "rev-parse", "--git-path", "rebase-merge").stdout.strip()
+    apply = git(repo, "rev-parse", "--git-path", "rebase-apply").stdout.strip()
+    assert not os.path.isdir(os.path.join(repo, merge))
+    assert not os.path.isdir(os.path.join(repo, apply))
+
+
+def _write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as handle:
+        handle.write(text)
+
+
+def seed_award_files(repo):
+    _write(os.path.join(repo, "content", "awards_pending.json"),
+           '{"posts":[{"id":"old"}]}\n')
+    _write(os.path.join(repo, "logs", "award_posted.jsonl"),
+           '{"id":"already"}\n')
+    _write(os.path.join(repo, "logs", "award_cursor.json"),
+           '{"since":"cursor-1"}\n')
+
+
+def test_award_prepare_guard_does_not_affect_a_fast_forward_push(repos):
+    """The guard only matters once a push is rejected. A clean push of a
+    fresh queue still lands on the first attempt."""
+    a, _ = repos
+    _write(os.path.join(a, "content", "awards_pending.json"), "{}\n")
+    r = run_script(a, "awards prepare", "content/awards_pending.json",
+                   env=AWARD_PREPARE_GUARD)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "pushed on attempt 1" in r.stdout
+    assert STALE_AWARD_MSG not in r.stdout
+
+
+def test_award_prepare_still_rebases_an_unrelated_upstream_commit(repos):
+    """daily.yml moving pending.json, or any other non-award commit, must
+    not make prepare throw away a queue that was built from current award
+    files. The guard rebases those, same as a caller without it."""
+    a, b = repos
+    open(os.path.join(b, "notes.txt"), "w").write("daily metrics, not awards\n")
+    git(b, "add", "-A")
+    git(b, "commit", "-m", "unrelated")
+    git(b, "push")
+
+    payload = '{"posts":[{"id":"fresh"}]}\n'
+    _write(os.path.join(a, "content", "awards_pending.json"), payload)
+    r = run_script(
+        a, "awards prepare fresh",
+        "content/awards_pending.json",
+        "logs/award_cursor.json",
+        env=AWARD_PREPARE_GUARD)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "rebasing onto" in r.stdout
+    assert STALE_AWARD_MSG not in r.stdout
+    git(b, "pull")
+    assert open(os.path.join(b, "content", "awards_pending.json")).read() == payload
+    assert open(os.path.join(b, "notes.txt")).read() == (
+        "daily metrics, not awards\n")
+
+
+def test_award_prepare_rebases_a_skip_log_change(repos):
+    """logs/award_skipped.jsonl is named by prepare but is not one of the
+    three files the guard treats as the queue's inputs. A skip-log commit
+    upstream still rebases."""
+    a, b = repos
+    _write(os.path.join(a, "logs", "award_skipped.jsonl"), '{"id":"skip"}\n')
+    git(a, "add", "-A")
+    git(a, "commit", "-m", "seed skip")
+    git(a, "push")
+    git(b, "pull")
+
+    with open(os.path.join(b, "logs", "award_skipped.jsonl"), "a") as handle:
+        handle.write('{"id":"skip-2"}\n')
+    git(b, "add", "-A")
+    git(b, "commit", "-m", "another skip")
+    git(b, "push")
+
+    payload = '{"posts":[{"id":"fresh"}]}\n'
+    _write(os.path.join(a, "content", "awards_pending.json"), payload)
+    r = run_script(
+        a, "awards prepare fresh",
+        "content/awards_pending.json",
+        "logs/award_skipped.jsonl",
+        env=AWARD_PREPARE_GUARD)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert STALE_AWARD_MSG not in r.stdout
+    git(b, "pull")
+    assert open(os.path.join(b, "content", "awards_pending.json")).read() == payload
+    assert "skip-2" in open(os.path.join(b, "logs", "award_skipped.jsonl")).read()
+
+
+@pytest.mark.parametrize("mutate", ["pending", "posted", "cursor"])
+def test_award_prepare_refuses_to_rebase_onto_award_file_changes(repos, mutate):
+    """2026-12-16. Publish deleted content/awards_pending.json and appended
+    logs/award_posted.jsonl while prepare was still holding the checkout
+    it started from. Rebasing would replay a queue built from that stale
+    log and conflict (modify/delete) on the queue file. Do not rebase.
+    Any one of the three award files moving is enough — the queue, the
+    posted log, or the cursor."""
+    a, b = repos
+    seed_award_files(a)
+    git(a, "add", "-A")
+    git(a, "commit", "-m", "seed awards")
+    git(a, "push")
+    git(b, "pull")
+
+    if mutate == "pending":
+        os.remove(os.path.join(b, "content", "awards_pending.json"))
+        open(os.path.join(b, "notes.txt"), "w").write("same upstream commit\n")
+    elif mutate == "posted":
+        with open(os.path.join(b, "logs", "award_posted.jsonl"), "a") as handle:
+            handle.write('{"id":"just-posted"}\n')
+    else:
+        _write(os.path.join(b, "logs", "award_cursor.json"),
+               '{"since":"cursor-2"}\n')
+    git(b, "add", "-A")
+    git(b, "commit", "-m", "upstream award change")
+    git(b, "push")
+
+    # Stale prepare rewrites the queue from the checkout it started with.
+    _write(os.path.join(a, "content", "awards_pending.json"),
+           '{"posts":[{"id":"old"},{"id":"requeued"}]}\n')
+    r = run_script(
+        a, "awards prepare stale",
+        "content/awards_pending.json",
+        "logs/award_posted.jsonl",
+        "logs/award_cursor.json",
+        env=AWARD_PREPARE_GUARD)
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert STALE_AWARD_MSG in r.stdout
+    assert "rebasing onto" not in r.stdout
+    assert "pushed on attempt" not in r.stdout
+    assert_not_mid_rebase(a)
+    assert git(a, "status", "--porcelain").stdout == ""
+
+    git(a, "fetch", "origin")
+    log = git(a, "log", "--oneline", "origin/main").stdout
+    assert "awards prepare stale" not in log
+    assert "upstream award change" in log
+    if mutate == "pending":
+        missing = git(a, "cat-file", "-e",
+                      "origin/main:content/awards_pending.json", check=False)
+        assert missing.returncode != 0
+        assert "same upstream commit" in git(
+            a, "show", "origin/main:notes.txt").stdout
+
+
+def test_without_the_guard_an_award_file_change_still_rebases(repos):
+    """daily.yml and the award publish log call this script with the guard
+    unset. An upstream award-file commit must not stop their push."""
+    a, b = repos
+    _write(os.path.join(a, "logs", "award_posted.jsonl"), '{"id":"one"}\n')
+    git(a, "add", "-A")
+    git(a, "commit", "-m", "seed log")
+    git(a, "push")
+    git(b, "pull")
+
+    with open(os.path.join(b, "logs", "award_posted.jsonl"), "a") as handle:
+        handle.write('{"id":"two"}\n')
+    git(b, "add", "-A")
+    git(b, "commit", "-m", "publish log")
+    git(b, "push")
+
+    open(os.path.join(a, "content", "pending.json"), "w").write('{"x":1}\n')
+    r = run_script(a, "prepare 2026-12-16", "content/pending.json")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "rebasing onto" in r.stdout
+    assert STALE_AWARD_MSG not in r.stdout
+    git(a, "fetch", "origin")
+    log = git(a, "log", "--oneline", "origin/main").stdout
+    assert "prepare 2026-12-16" in log
+    assert "publish log" in log
+
+
+def _diverge_mentions(repos):
+    """Same line of linkedin_mentions.json edited on both sides, so a
+    rebase conflicts. That file is committed by award prepare and is not
+    one of the three guarded paths, so the pre-check lets the rebase
+    start."""
+    a, b = repos
+    _write(os.path.join(a, "content", "linkedin_mentions.json"),
+           '{"org":"seed"}\n')
+    git(a, "add", "-A")
+    git(a, "commit", "-m", "mentions")
+    git(a, "push")
+    git(b, "pull")
+    _write(os.path.join(b, "content", "linkedin_mentions.json"),
+           '{"org":"upstream"}\n')
+    git(b, "add", "-A")
+    git(b, "commit", "-m", "edit mentions")
+    git(b, "push")
+    _write(os.path.join(a, "content", "linkedin_mentions.json"),
+           '{"org":"prepare"}\n')
+    return a, b
+
+
+def test_award_prepare_aborts_a_rebase_conflict(repos):
+    """The pre-check covers the three award files. A conflict on anything
+    else still has to abort the rebase before exiting, with the same
+    message — a rebase left in progress is not a clean failure."""
+    a, b = _diverge_mentions(repos)
+    r = run_script(
+        a, "awards prepare conflict",
+        "content/linkedin_mentions.json",
+        env=AWARD_PREPARE_GUARD)
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert STALE_AWARD_MSG in r.stdout
+    assert_not_mid_rebase(a)
+    assert git(a, "status", "--porcelain").stdout == ""
+    assert git(a, "log", "-1", "--format=%s").stdout.strip() == (
+        "awards prepare conflict")
+    git(a, "fetch", "origin")
+    log = git(a, "log", "--oneline", "origin/main").stdout
+    assert "awards prepare conflict" not in log
+    assert "edit mentions" in log
+    assert git(a, "show", "origin/main:content/linkedin_mentions.json").stdout == (
+        '{"org":"upstream"}\n')
+
+
+def test_a_rebase_conflict_without_the_guard_keeps_the_existing_error(repos):
+    """daily.yml hits this same helper. A conflict there still reports the
+    rebase failure it reported before the award-prepare guard existed."""
+    a, _ = _diverge_mentions(repos)
+    r = run_script(a, "prepare conflict", "content/linkedin_mentions.json")
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert "rebase onto origin/main failed" in r.stdout
+    assert STALE_AWARD_MSG not in r.stdout
+    merge = git(a, "rev-parse", "--git-path", "rebase-merge").stdout.strip()
+    apply = git(a, "rev-parse", "--git-path", "rebase-apply").stdout.strip()
+    assert os.path.isdir(os.path.join(a, merge)) or os.path.isdir(
+        os.path.join(a, apply))
+
+
 def test_an_unlandable_push_fails_loudly(repos):
     """Negative control on the whole point: silence is what cost the
     2026-07-30 post log. A push that cannot land must fail the step."""
@@ -270,6 +510,18 @@ def workflow_text():
         if f.endswith((".yml", ".yaml")):
             out[f] = open(os.path.join(WORKFLOWS, f)).read()
     return out
+
+
+def test_the_stale_award_guard_is_only_on_award_prepare():
+    """daily.yml and analytics.yml rebase through this script. Turning the
+    guard on for them would drop a post log whenever an award file happened
+    to move. Publish's award log commit is the other awards.yml caller and
+    must stay off too — that commit is what records the post."""
+    texts = workflow_text()
+    assert "AWARD_PREPARE_STALE_GUARD" not in texts["daily.yml"]
+    assert "AWARD_PREPARE_STALE_GUARD" not in texts["analytics.yml"]
+    publish = texts["awards.yml"].split("\n  publish:\n", 1)[1]
+    assert "AWARD_PREPARE_STALE_GUARD" not in publish
 
 
 def test_no_workflow_pushes_without_the_helper():
