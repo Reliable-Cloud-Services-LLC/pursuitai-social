@@ -200,6 +200,12 @@ def test_a_card_leaves_the_cursor_alone(repo, monkeypatch):
 # it fell through to the cursor, which happened to be on `features`. The
 # fallback worked exactly as designed and still produced the wrong image,
 # while a clean `pricing` capture sat unused.
+#
+# The production map still names pricing-plans → pricing. This test cannot
+# force that topic by id: prepare indexes the performance-weighted rotation
+# cycle, which omits weak topics, and pricing-plans dropped out of that
+# cycle. Naming it here then fails with REFUSED: not publishable — the same
+# trap the unmapped-topic test below already avoids by deriving its id.
 
 def test_a_named_section_wins_over_the_rotation(repo, monkeypatch):
     """The rotation is the right default for a topic we have nothing better
@@ -213,10 +219,19 @@ def test_a_named_section_wins_over_the_rotation(repo, monkeypatch):
     with open(run.STATE, "w") as f:
         # cursor sits on `features` — the exact state that shipped the bug
         json.dump({"topic_index": 0, "run_count": 0, "shot_index": 1}, f)
-    run.prepare(force_format="screenshot", force_topic="pricing-plans")
+    # Derived, not hardcoded: prepare indexes the performance-weighted
+    # rotation cycle, which omits weak topics. Pin a currently accepted
+    # topic to `pricing` — the section the original incident was about,
+    # and one the cursor is not sitting on.
+    with open(os.path.join(ROOT, "content", "calendar.json")) as f:
+        cal = json.load(f)
+    topic_id = next(t["id"] for t in run.publishable_topics(cal))
+    named_section = "pricing"
+    monkeypatch.setattr(run, "SECTION_FOR_TOPIC", {topic_id: named_section})
+    run.prepare(force_format="screenshot", force_topic=topic_id)
     with open(run.PENDING) as f:
         media = json.load(f)["media_x"]
-    assert "pricing" in media, f"pricing-plans got {media}"
+    assert named_section in media, f"{topic_id} got {media}"
     assert "features" not in media
 
 
