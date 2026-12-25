@@ -412,10 +412,11 @@ def test_executives_are_suggested_and_not_tagged_until_confirmed(tmp_path):
     assert "Carl Garcia" not in result["text"]
     assert "Kameron Turner" not in result["text"]
     assert "@[Akumen, Inc.]" in result["text"]
-    assert "Suggested, not tagged until you confirm:" in result["review"]
+    assert "Executive candidates for a later tagging pass" in result["review"]
     assert "Carl Garcia" in result["review"]
     assert "confirm-person" in result["review"]
     assert UEI in result["review"]
+    assert "Carl Garcia" not in result["text"]
 
 
 def test_two_ceos_are_not_a_suggestion():
@@ -634,5 +635,182 @@ def test_docs_and_workflow_name_the_optional_key_and_the_store():
     assert "SAM_API_KEY" in secrets
     assert "optional" in secrets.lower()
     assert "recipient_website" in secrets
+    assert "recipient_linkedin_url" in secrets
+    assert "does not yet" not in secrets
     assert "confirm-person" in ops
     assert "linkedin_mentions.json" in ops
+    assert "executive_tagging_status" in ops
+
+
+def test_feed_linkedin_url_is_looked_up_before_the_name():
+    seen = []
+
+    def lookup(vanity):
+        seen.append(vanity)
+        if vanity == "akumen-inc":
+            return [org(vanity="akumen-inc")]
+        if vanity == "akumen":
+            return [org()]
+        return []
+
+    decision = mentions.match_organization(
+        row(recipient_linkedin_url="https://www.linkedin.com/company/akumen-inc/"),
+        lookup=lookup, pages=[], website="https://www.akumen.com")
+    assert seen[0] == "akumen-inc"
+    assert decision["status"] == "matched"
+    assert decision["organization_urn"] == ORG
+    assert decision["feed_linkedin_url"] == (
+        "https://www.linkedin.com/company/akumen-inc/")
+
+
+def test_feed_linkedin_url_still_requires_the_website_domain():
+    def lookup(vanity):
+        if vanity == "other-co":
+            return [org(org_id=99, name="Other Co", vanity="other-co",
+                        website="https://other.example")]
+        return []
+
+    decision = mentions.match_organization(
+        row(recipient_linkedin_url="https://www.linkedin.com/company/other-co/"),
+        lookup=lookup, pages=[], website="https://www.akumen.com")
+    assert decision["status"] == "plain"
+    assert decision["reason"] == "no_match"
+    assert "other-co" in decision["checked"]
+
+
+def test_feed_linkedin_url_without_website_matches_when_the_name_agrees():
+    def lookup(vanity):
+        assert vanity == "akumen"
+        return [org()]
+
+    decision = mentions.match_organization(
+        {"recipient_name": "Akumen, Inc.", "recipient_uei": UEI,
+         "recipient_linkedin_url": "https://www.linkedin.com/company/akumen/"},
+        lookup=lookup, pages=[], website="", now=STAMP)
+    assert decision["status"] == "matched"
+    assert decision["vanity_name"] == "akumen"
+    assert decision["organization_urn"] == ORG
+
+
+def test_feed_linkedin_url_without_website_rejects_a_different_name():
+    def lookup(vanity):
+        return [org(name="Totally Different LLC", vanity="akumen")]
+
+    decision = mentions.match_organization(
+        {"recipient_name": "Akumen, Inc.", "recipient_uei": UEI,
+         "recipient_linkedin_url": "https://www.linkedin.com/company/akumen/"},
+        lookup=lookup, pages=[], website="")
+    assert decision["status"] == "plain"
+    assert decision["reason"] == "name_mismatch"
+
+
+def test_linkedin_company_url_alias_is_accepted():
+    url, vanity = mentions.feed_company_linkedin({
+        "linkedin_company_url": "https://linkedin.com/company/akumen"})
+    assert vanity == "akumen"
+    assert url == "https://www.linkedin.com/company/akumen/"
+
+
+def test_owner_block_still_wins_over_a_feed_linkedin_url(tmp_path):
+    root = str(tmp_path)
+    mentions.block_organization(root, UEI, note="holding company", now=STAMP)
+
+    def explode(vanity):
+        raise AssertionError(vanity)
+
+    blocked = mentions.decorate(
+        row(recipient_linkedin_url="https://www.linkedin.com/company/akumen/"),
+        "Akumen, Inc. won.", root, lookup=explode, pages=[])
+    assert blocked["company"]["status"] == "blocked"
+    assert "@[" not in blocked["text"]
+
+
+def test_feed_executives_merge_with_website_scrapes_and_cap_at_five():
+    feed = [
+        {"name": "Jane Doe", "title": "Chief Executive Officer",
+         "role_category": "ceo",
+         "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+         "source": "website"},
+        {"name": "Carl Garcia", "title": None, "role_category": "ceo",
+         "linkedin_url": None, "source": "sam_poc"},
+        {"name": "Pat Founder", "title": "Founder", "role_category": "founder",
+         "linkedin_url": "https://www.linkedin.com/in/pat-founder/",
+         "source": "website"},
+        {"name": "Riley VP", "title": "Vice President", "role_category": "vp",
+         "linkedin_url": None, "source": "sba_principal"},
+        {"name": "Morgan BD", "title": "VP Business Development",
+         "role_category": "bd", "linkedin_url": None, "source": "website"},
+        {"name": "Extra Person", "title": "Capture Manager",
+         "role_category": "capture", "linkedin_url": None, "source": "website"},
+    ]
+    scraped = mentions.suggest_executives(
+        [{"url": "https://akumen.com/leadership", "html": LEADERSHIP}],
+        "Akumen, Inc.")
+    merged = mentions.merge_executive_candidates(feed, scraped)
+    names = [person["name"] for person in merged]
+    assert len(merged) == 5
+    assert names[0] == "Pat Founder"
+    assert "Jane Doe" in names
+    garcia = next(person for person in merged if person["name"] == "Carl Garcia")
+    assert garcia["source"] == "sam_poc"
+    assert garcia["linkedin_url"].endswith("/in/carl-garcia")
+    assert garcia["title"]
+    assert "Morgan BD" not in names
+    assert "Kameron Turner" not in names
+
+
+def test_duplicate_executive_names_are_merged_once():
+    merged = mentions.merge_executive_candidates(
+        [{"name": "Jane Doe", "title": "CEO", "role_category": "ceo",
+          "linkedin_url": None, "source": "sam_poc"}],
+        [{"name": "jane  doe", "title": "Chief Executive Officer",
+          "role_category": "ceo",
+          "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+          "source": "website"}])
+    assert len(merged) == 1
+    assert merged[0]["source"] == "sam_poc"
+    assert merged[0]["linkedin_url"].endswith("/in/janedoe")
+    assert merged[0]["title"] == "CEO"
+
+
+def test_unconfirmed_executives_stay_out_of_the_api_caption(tmp_path):
+    award = row(
+        recipient_linkedin_url="https://www.linkedin.com/company/akumen/",
+        recipient_executives=[{
+            "name": "Jane Doe",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+            "source": "website",
+        }])
+    result = mentions.decorate(
+        award, "Akumen, Inc. won.", str(tmp_path), lookup=lookup_one,
+        pages=[{"url": "https://akumen.com/leadership", "html": LEADERSHIP}],
+        now=STAMP)
+    assert "@[Akumen, Inc.](urn:li:organization:8675309)" in result["text"]
+    assert "Jane Doe" not in result["text"]
+    assert "Carl Garcia" not in result["text"]
+    assert "Kameron Turner" not in result["text"]
+    names = {person["name"] for person in result["executive_candidates"]}
+    assert "Jane Doe" in names
+    assert "Carl Garcia" in names
+
+
+def test_missing_feed_executive_fields_are_backwards_compatible(tmp_path):
+    award = row()
+    award.pop("recipient_website", None)
+    result = mentions.decorate(
+        award, "Akumen, Inc. won.", str(tmp_path), lookup=lookup_one,
+        pages=[], now=STAMP)
+    # No website and no LinkedIn URL: same plain outcome as older feeds
+    # once SAM_API_KEY is unset.
+    assert result["company"]["reason"] == "no_website"
+    assert result["executive_candidates"] == []
+    assert "@[" not in result["text"]
+
+    with_site = mentions.decorate(
+        row(recipient_linkedin_url=None, recipient_executives=None),
+        "Akumen, Inc. won.", str(tmp_path / "b"), lookup=lookup_one,
+        pages=[], now=STAMP)
+    assert with_site["company"]["status"] == "matched"
+    assert with_site["executive_candidates"] == []
