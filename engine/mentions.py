@@ -1,16 +1,20 @@
 """LinkedIn mentions for award posts.
 
-A company mention is sent only when exactly one LinkedIn organization has
-a website whose registrable domain equals the awardee's SAM.gov entity
-website. Zero matches, or more than one, and the post uses the plain legal
+A company mention is sent only when exactly one LinkedIn organization
+checks out. When a website is known, that Page's website domain must
+equal the awardee's website. When the feed supplies
+`recipient_linkedin_url` and no website is known, the vanity from that
+URL is looked up and the Page name must agree with the recipient.
+Zero matches, or more than one, and the post uses the plain legal
 name. A stored UEI mapping is reused. An override or a block is never
 replaced by a later automatic match.
 
-People are suggested from the company website and are not mentioned until
-the owner confirms them. LinkedIn's Posts API accepts a member mention
-(`@[Name](urn:li:person:ID)`) in commentary authored by an organization.
-The only API that turns a profile URL into that URN is People Typeahead,
-which is restricted to select developers, requires
+Executive candidates come from the feed and from the company website.
+They are stored for a later browser tagging pass. They are not written
+into the API caption as plain names. LinkedIn's Posts API accepts a
+member mention (`@[Name](urn:li:person:ID)`) in commentary authored by
+an organization. The only API that turns a profile URL into that URN is
+People Typeahead, which is restricted to select developers, requires
 `r_organization_followers`, and returns only followers of the PursuitAI
 Page. When that lookup is unavailable, a confirmed person is written as a
 plain name. Unconfirmed people are left out. This module never requests a
@@ -59,6 +63,19 @@ NOTE = ("UEI to LinkedIn organization, plus owner-confirmed people. "
 SAM_ENTITIES = "https://api.sam.gov/entity-information/v3/entities"
 
 _WEBSITE_KEYS = ("recipient_website", "entity_website", "sam_website", "entity_url")
+_LINKEDIN_URL_KEYS = ("recipient_linkedin_url", "linkedin_company_url")
+_EXECUTIVE_CAP = 5
+_FEED_EXEC_SOURCES = {"website", "sam_poc", "sba_principal"}
+_ROLE_RANK = {
+    "founder": 0,
+    "ceo": 1,
+    "executive": 1,
+    "president": 2,
+    "vp": 3,
+    "bd": 4,
+    "growth": 4,
+    "capture": 4,
+}
 _MULTI_SUFFIX = (
     "co.uk", "org.uk", "ac.uk", "gov.uk",
     "com.au", "net.au", "org.au",
@@ -99,13 +116,15 @@ _CEO = re.compile(
     r"chief executive officer|\bceo\b|"
     r"president\s*(?:&|and)\s*ceo|founder\s*(?:&|and)\s*ceo",
     re.I)
+_FOUNDER = re.compile(r"\b(?:co-?founder|founder)\b", re.I)
 _GROWTH = re.compile(
     r"chief growth officer|\bcgo\b|business development|"
     r"head of growth|vp of growth|vice president of growth|"
-    r"director of (?:growth|business development)|growth lead",
+    r"director of (?:growth|business development|capture)|growth lead|"
+    r"\bcapture(?:\s+manager|\s+lead)?\b",
     re.I)
 _PRESIDENT = re.compile(r"\bpresident\b", re.I)
-_VICE = re.compile(r"\bvice\b", re.I)
+_VICE = re.compile(r"\b(?:vice(?:\s+president)?|vp)\b", re.I)
 _NAME_LINE = re.compile(
     r"[A-Z][a-z]+(?: [A-Z]\.)?(?: [A-Z][a-z]+){1,2}\Z")
 _NAME_STOP = {
@@ -267,18 +286,27 @@ def _url_allowed(url):
     return False
 
 
+def feed_website(award):
+    """The website the feed already sent, or ""."""
+    award = award or {}
+    for key in _WEBSITE_KEYS:
+        url = _http_url(award.get(key))
+        domain = registrable_domain(url)
+        if url and domain and domain not in _PLATFORM_DOMAINS:
+            return url
+    return ""
+
+
 def website_for(award, sam_get=None):
     """(url, source) from the feed, else the optional SAM lookup.
 
     source is "feed", "sam", or "". No URL is not an error: the post
     still goes out, without a company mention.
     """
+    url = feed_website(award)
+    if url:
+        return url, "feed"
     award = award or {}
-    for key in _WEBSITE_KEYS:
-        url = _http_url(award.get(key))
-        domain = registrable_domain(url)
-        if url and domain and domain not in _PLATFORM_DOMAINS:
-            return url, "feed"
     uei = uei_key(award.get("recipient_uei"))
     api_key = os.environ.get("SAM_API_KEY")
     if not uei or not api_key:
@@ -294,6 +322,76 @@ def website_for(award, sam_get=None):
     if url and domain and domain not in _PLATFORM_DOMAINS:
         return url, "sam"
     return "", ""
+
+
+def website_lookup_report(award, website="", source=""):
+    """How the website was obtained. Never includes a secret value."""
+    award = award or {}
+    feed = feed_website(award)
+    sam_needed = not bool(feed)
+    key_set = bool(os.environ.get("SAM_API_KEY"))
+    resolved_source = source or ("feed" if feed else "")
+    return {
+        "website": website or "",
+        "source": resolved_source,
+        "sam_fallback_needed": sam_needed,
+        "sam_api_key_set": key_set,
+        "sam_warning": (
+            "SAM_API_KEY is unset, so the SAM.gov website fallback cannot run."
+            if sam_needed and not key_set else ""
+        ),
+    }
+
+
+def company_vanity_from_url(url):
+    """Vanity slug from a LinkedIn company / school / showcase URL."""
+    match = _LI_VANITY.search((url or "").strip())
+    if not match:
+        return ""
+    vanity = match.group(1).lower().strip("-")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", vanity):
+        return ""
+    if vanity in _VANITY_DENY or not 2 <= len(vanity) <= 80:
+        return ""
+    return vanity
+
+
+def canonical_company_url(url_or_vanity):
+    vanity = company_vanity_from_url(url_or_vanity)
+    if not vanity:
+        text = (url_or_vanity or "").strip().lower().strip("/")
+        if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", text) and text not in _VANITY_DENY:
+            vanity = text
+    if not vanity:
+        return ""
+    return f"https://www.linkedin.com/company/{vanity}/"
+
+
+def feed_company_linkedin(award):
+    """(canonical company URL, vanity) from the feed, or ("", "")."""
+    award = award or {}
+    for key in _LINKEDIN_URL_KEYS:
+        raw = award.get(key)
+        if raw in (None, "") or isinstance(raw, (bool, dict, list)):
+            continue
+        vanity = company_vanity_from_url(str(raw))
+        if vanity:
+            return canonical_company_url(vanity), vanity
+    return "", ""
+
+
+def names_align(recipient, linkedin_name):
+    """True when the Page name and the award recipient look like one company."""
+    left = _strip_suffix(_tokens(recipient))
+    right = _strip_suffix(_tokens(linkedin_name))
+    if not left or not right:
+        return False
+    left_sig = [token for token in left if token not in _GENERIC]
+    right_sig = [token for token in right if token not in _GENERIC]
+    if left_sig and right_sig:
+        left_set, right_set = set(left_sig), set(right_sig)
+        return bool(left_set & right_set) or left_set <= right_set or right_set <= left_set
+    return left == right or set(left) <= set(right) or set(right) <= set(left)
 
 
 def sam_entity_website(uei, api_key, get=None):
@@ -510,24 +608,169 @@ def _same_line_name(line, pattern):
     return _clean_name(stripped)
 
 
-def suggest_executives(pages, company_name=""):
-    """Up to two unconfirmed people: one executive, one growth lead.
+def normalize_person_name(name):
+    text = re.sub(r"[^A-Za-z.\s]", " ", name or "")
+    return re.sub(r"\s+", " ", text).strip(" .,-").casefold()
 
-    A role with two different names is dropped. These are suggestions.
-    Nothing here is a mention.
+
+def role_category_for(title, given=""):
+    given = (given or "").strip().lower()
+    if given in _ROLE_RANK or given in {"other", "bd", "growth", "capture"}:
+        if given == "executive":
+            return "ceo"
+        return given
+    text = title or ""
+    if _FOUNDER.search(text) and not _CEO.search(text):
+        return "founder"
+    if _CEO.search(text):
+        return "ceo"
+    if _PRESIDENT.search(text) and not _VICE.search(text):
+        return "president"
+    if _VICE.search(text):
+        return "vp"
+    if _GROWTH.search(text):
+        if re.search(r"\bcapture\b", text, re.I):
+            return "capture"
+        if re.search(r"business development|\bbd\b", text, re.I):
+            return "bd"
+        return "growth"
+    return "other"
+
+
+def _legacy_role(category):
+    if category in ("growth", "bd", "capture"):
+        return "growth"
+    if category in ("founder", "ceo", "president", "vp", "executive"):
+        return "executive"
+    return "other"
+
+
+def candidate_record(name, title="", role_category="", linkedin_url="",
+                     source="", source_url="", confirmed=False):
+    name = re.sub(r"\s+", " ", (name or "").strip())
+    if not name or any(ch in name for ch in "[]\n\r"):
+        return None
+    category = role_category_for(title, role_category)
+    profile = canonical_profile(linkedin_url) if linkedin_url else ""
+    item = {
+        "name": name,
+        "title": (title or "").strip() or None,
+        "role_category": category,
+        "role": _legacy_role(category),
+        "linkedin_url": profile or None,
+        "source": source or "",
+        "confirmed": bool(confirmed),
+    }
+    if source_url:
+        item["source_url"] = source_url
+    if profile:
+        item["profile_url"] = profile
+    return item
+
+
+def feed_executives(award):
+    """Executive candidates the feed sent. Missing or null is []."""
+    raw = (award or {}).get("recipient_executives")
+    if not isinstance(raw, list):
+        return []
+    found = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        source = str(item.get("source") or "").strip()
+        row = candidate_record(
+            item.get("name"),
+            title=item.get("title") or "",
+            role_category=item.get("role_category") or "",
+            linkedin_url=item.get("linkedin_url") or item.get("profile_url") or "",
+            source=source or "website",
+        )
+        if row:
+            found.append(row)
+    return found
+
+
+def _candidate_rank(person):
+    return (
+        _ROLE_RANK.get(person.get("role_category") or "", 9),
+        0 if person.get("linkedin_url") else 1,
+        person.get("name") or "",
+    )
+
+
+def merge_executive_candidates(feed_people, scraped_people, limit=_EXECUTIVE_CAP):
+    """Feed candidates plus website scrapes, unique by normalized name."""
+    merged = {}
+    order = []
+
+    def absorb(person, prefer_source=False):
+        if not isinstance(person, dict):
+            return
+        row = candidate_record(
+            person.get("name"),
+            title=person.get("title") or "",
+            role_category=person.get("role_category") or person.get("role") or "",
+            linkedin_url=(person.get("linkedin_url")
+                          or person.get("profile_url") or ""),
+            source=person.get("source") or "",
+            source_url=person.get("source_url") or "",
+            confirmed=person.get("confirmed"),
+        )
+        if not row:
+            return
+        key = normalize_person_name(row["name"])
+        if not key:
+            return
+        current = merged.get(key)
+        if current is None:
+            merged[key] = row
+            order.append(key)
+            return
+        if not current.get("title") and row.get("title"):
+            current["title"] = row["title"]
+        if not current.get("linkedin_url") and row.get("linkedin_url"):
+            current["linkedin_url"] = row["linkedin_url"]
+            current["profile_url"] = row["linkedin_url"]
+        if (not current.get("role_category")
+                or current.get("role_category") == "other") and row.get("role_category"):
+            current["role_category"] = row["role_category"]
+            current["role"] = row["role"]
+        if prefer_source and row.get("source"):
+            current["source"] = row["source"]
+        elif not current.get("source") and row.get("source"):
+            current["source"] = row["source"]
+        if not current.get("source_url") and row.get("source_url"):
+            current["source_url"] = row["source_url"]
+
+    for person in feed_people or []:
+        absorb(person, prefer_source=True)
+    for person in scraped_people or []:
+        absorb(person, prefer_source=False)
+    ranked = sorted((merged[key] for key in order), key=_candidate_rank)
+    return ranked[:limit]
+
+
+def suggest_executives(pages, company_name=""):
+    """Unconfirmed people from the company website, up to five.
+
+    A CEO or president role with two different names is dropped. These
+    are suggestions for a later tagging pass. Nothing here is a mention.
     """
     rows = []
     for page in pages or []:
         url = page.get("url") or ""
         for item in visible_lines(page.get("html") or ""):
             rows.append((item["line"], item.get("profile") or "", url))
-    ceo = {}
-    president = {}
-    growth = {}
+    buckets = {
+        "founder": {},
+        "ceo": {},
+        "president": {},
+        "vp": {},
+        "growth": {},
+    }
 
     def take(bucket, name, title, url, profile):
-        current = bucket.get(name)
-        if current is None:
+        if bucket.get(name) is None:
             bucket[name] = {"name": name, "title": title, "source_url": url,
                             "profile_url": canonical_profile(
                                 f"https://www.linkedin.com/in/{profile}")
@@ -537,16 +780,26 @@ def suggest_executives(pages, company_name=""):
         if len(line) > 90:
             continue
         ceo_match = _CEO.search(line)
+        founder_match = _FOUNDER.search(line)
         growth_match = _GROWTH.search(line)
         role_pattern = None
         bucket = None
         title = ""
+        category = ""
         if ceo_match:
-            role_pattern, bucket, title = _CEO, ceo, ceo_match.group(0)
+            role_pattern, bucket, title, category = _CEO, buckets["ceo"], ceo_match.group(0), "ceo"
+        elif founder_match:
+            role_pattern, bucket, title, category = (
+                _FOUNDER, buckets["founder"], founder_match.group(0), "founder")
         elif growth_match:
-            role_pattern, bucket, title = _GROWTH, growth, growth_match.group(0)
-        elif _PRESIDENT.search(line) and not _VICE.search(line):
-            role_pattern, bucket, title = _PRESIDENT, president, "President"
+            role_pattern, bucket, title, category = (
+                _GROWTH, buckets["growth"], growth_match.group(0), "growth")
+        elif _VICE.search(line):
+            role_pattern, bucket, title, category = (
+                _VICE, buckets["vp"], _VICE.search(line).group(0), "vp")
+        elif _PRESIDENT.search(line):
+            role_pattern, bucket, title, category = (
+                _PRESIDENT, buckets["president"], "President", "president")
         if bucket is None:
             continue
         name = _same_line_name(line, role_pattern)
@@ -570,26 +823,40 @@ def suggest_executives(pages, company_name=""):
                     break
         if name and _name_ok(name, company_name):
             take(bucket, name, title, url, found_profile)
+            bucket[name]["role_category"] = category
     chosen = []
-    if len(ceo) == 1:
-        chosen.append(("executive", next(iter(ceo.values()))))
-    elif not ceo and len(president) == 1:
-        chosen.append(("executive", next(iter(president.values()))))
-    if len(growth) == 1:
-        chosen.append(("growth", next(iter(growth.values()))))
+    if len(buckets["founder"]) >= 1:
+        chosen.extend(buckets["founder"].values())
+    if len(buckets["ceo"]) == 1:
+        chosen.append(next(iter(buckets["ceo"].values())))
+    elif not buckets["ceo"] and len(buckets["president"]) == 1:
+        chosen.append(next(iter(buckets["president"].values())))
+    if buckets["vp"]:
+        chosen.extend(buckets["vp"].values())
+    if len(buckets["growth"]) == 1:
+        chosen.append(next(iter(buckets["growth"].values())))
+    elif len(buckets["growth"]) > 1:
+        # Several growth names are still useful as candidates; keep them
+        # only when each name appeared once. Duplicate detection is by name.
+        chosen.extend(buckets["growth"].values())
     suggestions = []
-    for role, row in chosen[:2]:
-        item = {
-            "name": row["name"],
-            "title": row["title"],
-            "role": role,
-            "source_url": row["source_url"],
-            "confirmed": False,
-        }
-        if row.get("profile_url"):
-            item["profile_url"] = row["profile_url"]
-        suggestions.append(item)
-    return suggestions
+    seen = set()
+    for row in chosen:
+        key = normalize_person_name(row["name"])
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        item = candidate_record(
+            row["name"],
+            title=row.get("title") or "",
+            role_category=row.get("role_category") or "",
+            linkedin_url=row.get("profile_url") or "",
+            source="website",
+            source_url=row.get("source_url") or "",
+        )
+        if item:
+            suggestions.append(item)
+    return merge_executive_candidates([], suggestions)
 
 
 def orgs_from_response(payload):
@@ -752,6 +1019,30 @@ def _persist_row(company, award):
     }
 
 
+def _matched_org(org, *, website, domain, stamp, checked, feed_url=""):
+    return {
+        "status": "matched",
+        "reason": "",
+        "source": "verified",
+        "organization_urn": org["organization_urn"],
+        "localized_name": org["localized_name"],
+        "vanity_name": org.get("vanity_name") or "",
+        "linkedin_website": org.get("linkedin_website") or "",
+        "sam_website": website or "",
+        "sam_domain": domain or "",
+        "feed_linkedin_url": feed_url or "",
+        "verified_at": stamp,
+        "note": "",
+        "reused": False,
+        "checked": checked,
+    }
+
+
+def _org_domain_ok(org, domain):
+    org_domain = registrable_domain(org.get("linkedin_website") or "")
+    return bool(org_domain) and org_domain == domain
+
+
 def match_organization(award, *, lookup, pages=None, website=None,
                        sam_get=None, fetch=None, now=None):
     """The company mention decision for one award. Does not read the store.
@@ -761,85 +1052,97 @@ def match_organization(award, *, lookup, pages=None, website=None,
     fetching. None fetches the company site when a website is known.
     """
     stamp = _now(now)
+    award = award or {}
+    feed_url, feed_vanity = feed_company_linkedin(award)
     if website is None:
         website, _source = website_for(award, sam_get=sam_get)
-    if not website:
-        return _plain("no_website")
-    domain = registrable_domain(website)
-    if not domain or domain in _PLATFORM_DOMAINS:
+    domain = registrable_domain(website) if website else ""
+    if website and (not domain or domain in _PLATFORM_DOMAINS):
+        website, domain = "", ""
+    if not website and not feed_vanity:
         return _plain("no_website")
     if pages is None:
-        pages = collect_pages(website, fetch=fetch)
+        pages = collect_pages(website, fetch=fetch) if website else []
     vanities = []
+    if feed_vanity:
+        vanities.append(feed_vanity)
     for page in pages or []:
         html = page.get("html") if isinstance(page, dict) else ""
         for vanity in vanities_in_html(html or ""):
             if vanity not in vanities:
                 vanities.append(vanity)
-    for vanity in vanity_candidates((award or {}).get("recipient_name") or ""):
-        if vanity not in vanities:
-            vanities.append(vanity)
+    if website:
+        for vanity in vanity_candidates(award.get("recipient_name") or ""):
+            if vanity not in vanities:
+                vanities.append(vanity)
     vanities = vanities[:8]
     if not vanities:
-        return _plain("no_match", sam_domain=domain, sam_website=website,
-                      checked=[])
+        return _plain("no_match", sam_domain=domain, sam_website=website or "",
+                      feed_linkedin_url=feed_url, checked=[])
     if lookup is None:
         lookup = default_lookup
     matches = []
     seen = set()
     errors = []
     checked = []
+    name_mismatch = False
     for vanity in vanities:
         checked.append(vanity)
         try:
             found = lookup(vanity) or []
         except NoToken:
-            return _plain("no_token", sam_domain=domain, sam_website=website,
-                          checked=checked)
+            return _plain("no_token", sam_domain=domain, sam_website=website or "",
+                          feed_linkedin_url=feed_url, checked=checked)
         except LookupFailed as exc:
             errors.append(str(exc))
             if exc.fatal:
                 return _plain("lookup_failed", sam_domain=domain,
-                              sam_website=website, checked=checked,
+                              sam_website=website or "",
+                              feed_linkedin_url=feed_url, checked=checked,
                               detail=str(exc))
             continue
         for org in found:
-            org_domain = registrable_domain(org.get("linkedin_website") or "")
-            if not org_domain or org_domain != domain:
-                continue
+            if website:
+                if not _org_domain_ok(org, domain):
+                    continue
+            else:
+                # Feed URL with no website: the vanity came from PursuitAI's
+                # verified scrape. Still refuse a Page whose name is a
+                # different company, and refuse a Page whose website is a
+                # platform host rather than the company.
+                if not names_align(award.get("recipient_name") or "",
+                                   org.get("localized_name") or ""):
+                    name_mismatch = True
+                    continue
+                org_domain = registrable_domain(org.get("linkedin_website") or "")
+                if org_domain and org_domain in _PLATFORM_DOMAINS:
+                    continue
             if org["id"] in seen:
                 continue
             seen.add(org["id"])
             matches.append(org)
     if len(matches) == 1:
-        org = matches[0]
-        return {
-            "status": "matched",
-            "reason": "",
-            "source": "verified",
-            "organization_urn": org["organization_urn"],
-            "localized_name": org["localized_name"],
-            "vanity_name": org.get("vanity_name") or "",
-            "linkedin_website": org.get("linkedin_website") or "",
-            "sam_website": website,
-            "sam_domain": domain,
-            "verified_at": stamp,
-            "note": "",
-            "reused": False,
-            "checked": checked,
-        }
+        return _matched_org(matches[0], website=website or "", domain=domain,
+                            stamp=stamp, checked=checked, feed_url=feed_url)
     if len(matches) > 1:
-        return _plain("ambiguous", sam_domain=domain, sam_website=website,
-                      checked=checked, matches=[
+        return _plain("ambiguous", sam_domain=domain, sam_website=website or "",
+                      feed_linkedin_url=feed_url, checked=checked, matches=[
                           {"organization_urn": org["organization_urn"],
                            "localized_name": org["localized_name"],
                            "linkedin_website": org.get("linkedin_website") or ""}
                           for org in matches])
     if errors:
-        return _plain("lookup_failed", sam_domain=domain, sam_website=website,
-                      checked=checked, detail="; ".join(errors))
+        return _plain("lookup_failed", sam_domain=domain, sam_website=website or "",
+                      feed_linkedin_url=feed_url, checked=checked,
+                      detail="; ".join(errors))
+    if name_mismatch:
+        return _plain("name_mismatch", sam_domain=domain,
+                      sam_website=website or "", feed_linkedin_url=feed_url,
+                      checked=checked)
+    if not website:
+        return _plain("no_match", feed_linkedin_url=feed_url, checked=checked)
     return _plain("no_match", sam_domain=domain, sam_website=website,
-                  checked=checked)
+                  feed_linkedin_url=feed_url, checked=checked)
 
 
 def _hrefs(html):
@@ -990,13 +1293,22 @@ def review_text(company, executives, people, uei=""):
         else:
             how = ("reused stored mapping" if company.get("reused")
                    else "looked up this run")
-            lines.append(
-                f"Verified: SAM domain {company.get('sam_domain') or ''} "
-                f"matches LinkedIn website "
-                f"{company.get('linkedin_website') or ''} "
-                f"(vanity {company.get('vanity_name') or ''}, "
-                f"source {company.get('source') or 'verified'}, {how}, "
-                f"{company.get('verified_at') or ''}).")
+            if company.get("sam_domain"):
+                lines.append(
+                    f"Verified: SAM domain {company.get('sam_domain') or ''} "
+                    f"matches LinkedIn website "
+                    f"{company.get('linkedin_website') or ''} "
+                    f"(vanity {company.get('vanity_name') or ''}, "
+                    f"source {company.get('source') or 'verified'}, {how}, "
+                    f"{company.get('verified_at') or ''}).")
+            else:
+                lines.append(
+                    f"Verified: feed LinkedIn URL "
+                    f"{company.get('feed_linkedin_url') or ''} "
+                    f"matches Page name {company.get('localized_name') or ''} "
+                    f"(vanity {company.get('vanity_name') or ''}, "
+                    f"source {company.get('source') or 'verified'}, {how}, "
+                    f"{company.get('verified_at') or ''}).")
     elif status == "blocked":
         lines.append("Company tag: blocked. The post uses the plain legal name."
                      + (f" {company.get('note')}" if company.get("note") else ""))
@@ -1020,8 +1332,12 @@ def review_text(company, executives, people, uei=""):
             lines.append("Checked vanities: " + ", ".join(checked) + ".")
         if reason == "no_website":
             lines.append(
-                "No SAM website on the award. The feed has no recipient_website "
-                "and SAM_API_KEY is unset or returned nothing.")
+                "No company website on the award. The feed has no "
+                "recipient_website and SAM_API_KEY is unset or returned nothing.")
+        elif reason == "name_mismatch":
+            lines.append(
+                "The feed LinkedIn URL resolved to a Page whose name does not "
+                "match the recipient. The post uses the plain legal name.")
         elif reason == "no_token":
             lines.append("LINKEDIN_ACCESS_TOKEN was not available, so no page was looked up.")
     confirmed = [person for person in people or []
@@ -1039,15 +1355,25 @@ def review_text(company, executives, people, uei=""):
             continue
         pending.append(person)
     if pending:
-        lines.append("Suggested, not tagged until you confirm:")
+        lines.append(
+            "Executive candidates for a later tagging pass "
+            "(not written into the API caption):")
         for person in pending:
-            where = person.get("source_url") or ""
-            hint = ""
-            if person.get("profile_url"):
-                hint = f" profile {person['profile_url']}"
-            lines.append(
-                f"- {person.get('name')}, {person.get('title') or person.get('role')}"
-                f" ({where}){hint}")
+            title = person.get("title") or person.get("role_category") or person.get("role") or ""
+            source = person.get("source") or ""
+            profile = person.get("linkedin_url") or person.get("profile_url") or ""
+            bits = [person.get("name") or ""]
+            if title:
+                bits.append(title)
+            line = ", ".join(bit for bit in bits if bit)
+            extra = []
+            if source:
+                extra.append(source)
+            if profile:
+                extra.append(profile)
+            if extra:
+                line += " (" + ", ".join(extra) + ")"
+            lines.append(f"- {line}")
     if uei:
         lines.append(
             "Confirm a person on this branch before approving the run: "
@@ -1061,7 +1387,8 @@ def _public_company(company):
     """The decision, without anything the queue does not need to keep."""
     keep = ("status", "reason", "source", "organization_urn", "localized_name",
             "vanity_name", "linkedin_website", "sam_website", "sam_domain",
-            "verified_at", "note", "reused", "checked", "detail")
+            "feed_linkedin_url", "verified_at", "note", "reused", "checked",
+            "detail")
     out = {key: company.get(key) for key in keep if key in company}
     if company.get("matches"):
         out["matches"] = company["matches"]
@@ -1093,6 +1420,10 @@ def plain_result(text, reason):
         "company": _public_company(company),
         "people": [],
         "executives": [],
+        "executive_candidates": [],
+        "website": "",
+        "website_source": "",
+        "website_report": website_lookup_report({}),
     }
 
 
@@ -1103,16 +1434,20 @@ def _decorate(award, text, root, *, dry_run, lookup, person_lookup, pages,
     uei = uei_key((award or {}).get("recipient_uei"))
     stored = (store.get("organizations") or {}).get(uei) if uei else None
     website = ""
+    website_source = ""
     company = None
     if stored and _is_blocked(stored):
         company = _from_stored(stored, "blocked")
         website = stored.get("sam_website") or ""
+        website_source = "stored" if website else ""
     elif stored and _usable_match(stored) and stored.get("source") in (
             "override", "verified"):
         company = _from_stored(stored, "matched")
         website = stored.get("sam_website") or ""
+        website_source = "stored" if website else ""
     else:
-        website, _source = website_for(award, sam_get=sam_get)
+        website, website_source = website_for(award, sam_get=sam_get)
+    report = website_lookup_report(award, website=website, source=website_source)
     # One fetch of the company site, shared by vanity discovery and the
     # executive suggestions. Pass pages=[] to skip it.
     if pages is None:
@@ -1126,7 +1461,8 @@ def _decorate(award, text, root, *, dry_run, lookup, person_lookup, pages,
                 and uei and not store.get("_corrupt")):
             store.setdefault("organizations", {})[uei] = _persist_row(
                 company, award)
-    executives = suggest_executives(pages, (award or {}).get("recipient_name") or "")
+    scraped = suggest_executives(pages, (award or {}).get("recipient_name") or "")
+    executives = merge_executive_candidates(feed_executives(award), scraped)
     people = []
     if uei:
         raw = (store.get("people") or {}).get(uei) or []
@@ -1147,6 +1483,10 @@ def _decorate(award, text, root, *, dry_run, lookup, person_lookup, pages,
         "company": _public_company(company),
         "people": people,
         "executives": executives,
+        "executive_candidates": executives,
+        "website": website,
+        "website_source": website_source,
+        "website_report": report,
     }
 
 

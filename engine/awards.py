@@ -10,7 +10,8 @@ and a machine feed:
     {"items": [{
         "id", "is_new_award", "slug", "url",
         "first_published_at", "published_at", "first_seen_at",
-        "recipient_name", "recipient_uei",
+        "recipient_name", "recipient_uei", "recipient_website",
+        "recipient_linkedin_url", "recipient_executives",
         "awarding_agency", "awarding_sub_agency", "awarding_office",
         "piid", "parent_award_piid", "contract_vehicle", "is_task_order",
         "award_type_code", "award_category",
@@ -82,10 +83,12 @@ What this will not do:
     that adds a number, drops the recipient, names a vehicle the feed
     left null, or swaps the link is thrown away.
   * Tag a company it cannot verify. A LinkedIn mention is sent only when
-    exactly one organization page has a website domain equal to the
-    awardee's SAM registration website. No match, or more than one, and
-    the post uses the plain legal name. Confirmed mappings are reused.
-    People are mentioned only after they are confirmed. See engine/mentions.py.
+    exactly one organization page checks out: website domain equal to the
+    awardee's website when a website is known, or a feed
+    `recipient_linkedin_url` whose Page name matches the recipient.
+    No match, or more than one, and the post uses the plain legal name.
+    Confirmed mappings are reused. Unconfirmed executive names stay out
+    of the API caption. See engine/mentions.py.
   * Follow the cursor past awards we have not posted. next_since is saved
     only once every eligible row in the page has been posted or recorded
     as unpostable. Deduping is logs/award_posted.jsonl, keyed by the
@@ -286,11 +289,24 @@ _STRING_KEYS = (
     "pop_start", "pop_end", "naics_code", "naics_description", "psc_code",
     "set_aside", "extent_competed", "summary", "description_source",
     "generated_unique_award_id",
-    # Optional. The feed does not send these today. When it does (or a
-    # row is handed in with one), the company mention can be verified
-    # without SAM_API_KEY. Absent keys stay "".
+    # Optional. recipient_website lets the company mention be verified
+    # without SAM_API_KEY. recipient_linkedin_url is the canonical
+    # company Page URL from PursuitAI's website scrape. Absent keys stay "".
     "recipient_website", "entity_website", "sam_website",
+    "recipient_linkedin_url", "linkedin_company_url",
 )
+
+
+def _feed_executives(raw):
+    """recipient_executives from the feed. Missing, null, or junk is []."""
+    value = raw.get("recipient_executives") if isinstance(raw, dict) else None
+    if not isinstance(value, list):
+        return []
+    found = []
+    for item in value:
+        if isinstance(item, dict):
+            found.append(item)
+    return found
 
 
 def _field(raw, key):
@@ -330,6 +346,10 @@ def normalize_item(raw):
     # omits the bidder line, which is how those rows already read.
     item["offers_received"] = captions._offers_received(raw)
     item["official_urls"] = _official_urls(raw)
+    # Older feeds omit these. Null is the same as missing.
+    item["recipient_executives"] = _feed_executives(raw)
+    if not item.get("recipient_linkedin_url"):
+        item["recipient_linkedin_url"] = item.get("linkedin_company_url") or ""
     return item
 
 
@@ -649,6 +669,18 @@ def _build_posts(chosen, brand, root, dry_run):
                                       dry_run=dry_run)
         rel = f"assets/cards/award_{award['slug']}.png"
         alt = f"{award['recipient_name']} — {card_topic(award)['stat']}"
+        company = decorated.get("company") or {}
+        candidates = list(decorated.get("executive_candidates")
+                          or decorated.get("executives") or [])
+        feed_linkedin = (award.get("recipient_linkedin_url")
+                         or mentions.canonical_company_url(
+                             company.get("vanity_name") or "")
+                         or "")
+        company_linkedin = (
+            mentions.canonical_company_url(company.get("vanity_name") or "")
+            or feed_linkedin)
+        summary = tagging_summary(
+            award, decorated, company, candidates, company_linkedin)
         if not dry_run:
             out = os.path.join(root, rel)
             topic = render_award(award, brand, out)
@@ -666,6 +698,12 @@ def _build_posts(chosen, brand, root, dry_run):
             first_published_at=award.get("first_published_at") or "",
             recipient_name=award["recipient_name"],
             recipient_uei=award.get("recipient_uei") or "",
+            recipient_website=award.get("recipient_website") or "",
+            recipient_website_source=decorated.get("website_source") or "",
+            recipient_linkedin_url=feed_linkedin,
+            company_linkedin_url=company_linkedin,
+            executive_candidates=candidates,
+            tagging_summary=summary,
             obligation=award.get("obligation"),
             ceiling=award.get("ceiling"),
             naics_code=award.get("naics_code") or "",
@@ -681,6 +719,7 @@ def _build_posts(chosen, brand, root, dry_run):
             mention={
                 "company": decorated["company"],
                 "executives": decorated["executives"],
+                "executive_candidates": candidates,
                 "people": decorated["people"],
             },
             copy_varied=built["varied"],
@@ -689,6 +728,62 @@ def _build_posts(chosen, brand, root, dry_run):
             alt=alt,
         ))
     return posts, blocked
+
+
+def tagging_summary(award, decorated, company, candidates, company_linkedin):
+    """One readable block for prepare and dry-run logs."""
+    report = (decorated or {}).get("website_report") or {}
+    website = report.get("website") or (decorated or {}).get("website") or ""
+    source = report.get("source") or (decorated or {}).get("website_source") or ""
+    lines = [f"[awards] {(award or {}).get('recipient_name') or 'award'}"]
+    if website and source == "feed":
+        lines.append(f"  website: {website} (feed recipient_website)")
+    elif website and source == "sam":
+        lines.append(f"  website: {website} (SAM.gov fallback)")
+    elif website and source == "stored":
+        lines.append(f"  website: {website} (stored mapping)")
+    elif website:
+        lines.append(f"  website: {website} ({source or 'known'})")
+    else:
+        lines.append("  website: none (feed had no recipient_website)")
+    if report.get("sam_warning"):
+        lines.append(f"  warning: {report['sam_warning']}")
+    status = (company or {}).get("status") or "plain"
+    reason = (company or {}).get("reason") or ""
+    vanity = (company or {}).get("vanity_name") or ""
+    urn = (company or {}).get("organization_urn") or ""
+    if status == "matched":
+        label = "verified"
+        lines.append(
+            f"  company tag: {label}"
+            + (f" vanity={vanity}" if vanity else "")
+            + (f" {urn}" if urn else "")
+            + (f" {company_linkedin}" if company_linkedin else ""))
+    elif status == "blocked":
+        lines.append("  company tag: plain (blocked)")
+    elif reason == "ambiguous":
+        lines.append("  company tag: ambiguous — plain legal name")
+    else:
+        lines.append(
+            f"  company tag: plain ({reason or 'no_match'})"
+            + (f" vanity={vanity}" if vanity else "")
+            + (f" {urn}" if urn else ""))
+    if candidates:
+        lines.append("  executives:")
+        for person in candidates:
+            title = person.get("title") or person.get("role_category") or ""
+            source_name = person.get("source") or ""
+            profile = person.get("linkedin_url") or person.get("profile_url") or ""
+            bit = f"    - {person.get('name') or ''}"
+            if title:
+                bit += f", {title}"
+            extra = ", ".join(part for part in (source_name, profile) if part)
+            if extra:
+                bit += f" ({extra})"
+            lines.append(bit)
+    else:
+        lines.append("  executives: none")
+    return "\n".join(lines)
 
 
 def _print_posts(posts, deferred, page):
@@ -700,6 +795,9 @@ def _print_posts(posts, deferred, page):
           f"left for a later day.")
     for index, post in enumerate(posts, 1):
         print(f"\n--- {index} {post['recipient_name']} ---")
+        if post.get("tagging_summary"):
+            print(post["tagging_summary"])
+            print()
         if post.get("mention_review"):
             print(post["mention_review"])
             print()
@@ -774,6 +872,10 @@ def prepare(root=None, dry_run=False, get=None):
         json.dump(pending, handle, indent=2)
         handle.write("\n")
     print(f"[awards] queued {len(posts)} post(s) in content/awards_pending.json")
+    for index, post in enumerate(posts, 1):
+        print(f"\n--- {index} {post['recipient_name']} ---")
+        if post.get("tagging_summary"):
+            print(post["tagging_summary"])
     if deferred or held:
         print("[awards] eligible awards remain on this page; "
               "the cursor stays where it is")
@@ -887,10 +989,33 @@ def publish(root=None, poster=None, force=False):
                 print(f"[awards] FAILED {dedupe_key(post)}: {failed}")
                 break
         extra = outcome if isinstance(outcome, dict) else {"id": outcome}
+        company = ((post.get("mention") or {}).get("company") or {})
+        prepared_company = prepared.get("company") or company
+        candidates = list(
+            post.get("executive_candidates")
+            or ((post.get("mention") or {}).get("executive_candidates"))
+            or ((post.get("mention") or {}).get("executives"))
+            or [])
+        vanity = (prepared_company.get("vanity_name")
+                  or company.get("vanity_name") or "")
+        company_linkedin = (
+            post.get("company_linkedin_url")
+            or mentions.canonical_company_url(vanity)
+            or post.get("recipient_linkedin_url")
+            or "")
+        post_urn = extra.get("id") or extra.get("urn") or ""
+        post_url = extra.get("url") or ""
         _append_jsonl(state["posted"], _log_row(
             post,
-            linkedin_id=extra.get("id"),
-            url=extra.get("url"),
+            linkedin_id=post_urn,
+            url=post_url,
+            linkedin_post_urn=post_urn,
+            linkedin_post_url=post_url,
+            company_name=(prepared_company.get("localized_name")
+                          or post.get("recipient_name") or ""),
+            company_linkedin_url=company_linkedin,
+            executive_candidates=candidates,
+            executive_tagging_status=("pending" if candidates else "none"),
             posted_at=_now(),
         ))
         posted.append(dedupe_key(post))

@@ -113,19 +113,26 @@ One approval covers that day's batch, because that file is what the gate
 hashes. Rejecting the run posts none of them.
 
 The Slack review names the proposed LinkedIn company tag and how it was
-verified: the SAM registration website and the Page's website have the
-same domain, and exactly one Page matched. No match, or more than one,
-and the caption keeps the plain legal name. The mapping is stored in
+verified: the company website and the Page's website have the same
+domain, or the feed `recipient_linkedin_url` resolved to a Page whose
+name matches the recipient. No match, or more than one, and the caption
+keeps the plain legal name. The mapping is stored in
 `content/linkedin_mentions.json` (UEI, organization URN, source, verified
 date) and reused. Fix it on the branch with `python engine/mentions.py
 set-org`, `block-org`, or `unblock-org` before you approve; publish
 checks that file out with the queue and a block or a fix wins over the
 proposal.
 
-Up to two executives (a CEO, and a BD or growth lead) are suggested from
-the company website. They are not tagged until you confirm them. Push the
-confirmation, then approve — the publish job does not start until you
-approve, and its checkout is what it posts:
+Up to five executive candidates (Founder, CEO, President, VP, and
+Business Development / Growth / Capture) are merged from the feed's
+`recipient_executives` and from the company website. They are stored on
+`content/awards_pending.json` and, after publish, on
+`logs/award_posted.jsonl` with `executive_tagging_status: "pending"` so
+a later browser pass can add clickable `@mentions`. They are not written
+into the API caption as plain names. Confirmed people can still be
+tagged through the API after you confirm them. Push the confirmation,
+then approve — the publish job does not start until you approve, and
+its checkout is what it posts:
 
 ```
 python engine/mentions.py confirm-person --uei UEI --name "Jane Doe" \
@@ -146,7 +153,10 @@ rules; delete that line to try it again. Unapproved runs do not move the
 cursor, so the same awards come back.
 
 `workflow_dispatch` with **dry run** prints the three posts and writes
-nothing.
+nothing. Prepare and dry-run both print, for each award, whether the
+website came from the feed or the SAM fallback, the company-tag result,
+and the executive candidates. If the feed has no website and
+`SAM_API_KEY` is unset, that warning is printed without the key value.
 
 Until `PUBLIC_AWARDS_FEED_TOKEN` is set, the scheduled run logs that and
 queues nothing. Add it before expecting posts. See

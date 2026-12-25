@@ -833,13 +833,17 @@ def test_a_rewrite_that_invents_a_vehicle_falls_back(monkeypatch, quiet_model):
 def test_current_feed_without_the_new_keys_still_posts(quiet_model):
     row = award()
     for key in ("is_task_order", "contract_vehicle", "first_seen_at",
-                "offers_received", "extent_competed"):
+                "offers_received", "extent_competed",
+                "recipient_website", "recipient_linkedin_url",
+                "recipient_executives"):
         row.pop(key, None)
     chosen, _ = awards.select_awards([row])
     assert chosen[0]["is_task_order"] is False
     assert chosen[0]["contract_vehicle"] == ""
     assert chosen[0]["first_seen_at"] == ""
     assert chosen[0]["offers_received"] is None
+    assert chosen[0]["recipient_linkedin_url"] == ""
+    assert chosen[0]["recipient_executives"] == []
     text = captions.build_award_linkedin(row, branded(), fresh=False)["text"]
     normalized = captions.build_award_linkedin(
         chosen[0], branded(), fresh=False)["text"]
@@ -1482,6 +1486,110 @@ def test_awards_workflow_is_its_own_queue():
                                             publish)
     assert "actions/upload-artifact" not in text
     assert "actions/download-artifact" not in text
+
+
+def test_normalize_keeps_linkedin_url_and_executives_and_nulls():
+    raw = award(
+        recipient_website="https://acme.example",
+        recipient_linkedin_url="https://www.linkedin.com/company/acme-federal/",
+        recipient_executives=[{
+            "name": "Jane Doe",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+            "source": "website",
+        }],
+    )
+    item = awards.normalize_item(raw)
+    assert item["recipient_website"] == "https://acme.example"
+    assert item["recipient_linkedin_url"].endswith("/company/acme-federal/")
+    assert item["recipient_executives"][0]["name"] == "Jane Doe"
+
+    older = awards.normalize_item(award(
+        recipient_linkedin_url=None, recipient_executives=None))
+    assert older["recipient_linkedin_url"] == ""
+    assert older["recipient_executives"] == []
+
+
+def test_prepare_stores_executive_candidates_and_dry_run_prints_them(
+        tmp_path, monkeypatch, quiet_model, capsys):
+    row = award(
+        recipient_website="https://www.acmefederal.example",
+        recipient_linkedin_url="https://www.linkedin.com/company/acme-federal/",
+        recipient_executives=[{
+            "name": "Jane Doe",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+            "source": "website",
+        }],
+    )
+    monkeypatch.setattr(awards, "fetch_feed", lambda **kwargs: _page([row]))
+    monkeypatch.setattr(awards.mentions, "collect_pages", lambda *a, **k: [])
+    pending = awards.prepare(root=str(tmp_path), dry_run=True)
+    out = capsys.readouterr().out
+    post = pending["posts"][0]
+    assert post["executive_candidates"][0]["name"] == "Jane Doe"
+    assert post["executive_candidates"][0]["linkedin_url"].endswith("/in/janedoe")
+    assert "Jane Doe" not in post["text_linkedin"]
+    assert "website:" in out
+    assert "feed recipient_website" in out
+    assert "Jane Doe" in out
+    assert "Chief Executive Officer" in out
+    assert os.listdir(tmp_path) == []
+
+    queued = awards.prepare(root=str(tmp_path))
+    saved = json.load(open(os.path.join(tmp_path, "content",
+                                        "awards_pending.json")))
+    assert saved["posts"][0]["executive_candidates"][0]["name"] == "Jane Doe"
+    assert queued["posts"][0]["recipient_linkedin_url"].endswith(
+        "/company/acme-federal/")
+
+
+def test_dry_run_warns_when_sam_fallback_needs_an_unset_key(
+        tmp_path, monkeypatch, quiet_model, capsys):
+    monkeypatch.delenv("SAM_API_KEY", raising=False)
+    row = award()
+    row.pop("recipient_website", None)
+    monkeypatch.setattr(awards, "fetch_feed", lambda **kwargs: _page([row]))
+    awards.prepare(root=str(tmp_path), dry_run=True)
+    out = capsys.readouterr().out
+    assert "SAM_API_KEY is unset" in out
+    assert "feed had no recipient_website" in out
+    assert "not-a-real-key" not in out
+
+
+def test_publish_logs_post_url_and_pending_executive_tagging(
+        tmp_path, monkeypatch, quiet_model):
+    root = str(tmp_path)
+    row = award(
+        recipient_website="https://www.acmefederal.example",
+        recipient_executives=[{
+            "name": "Jane Doe",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+            "source": "website",
+        }],
+    )
+    monkeypatch.setattr(awards, "fetch_feed", lambda **kwargs: _page([row]))
+    monkeypatch.setattr(awards.mentions, "collect_pages", lambda *a, **k: [])
+    awards.prepare(root=root)
+
+    def poster(path, text, alt=None):
+        assert "Jane Doe" not in text
+        return {"id": "urn:li:share:exec1",
+                "url": "https://www.linkedin.com/feed/update/urn:li:share:exec1/"}
+
+    assert awards.approve(root=root) == 0
+    assert awards.publish(root, poster=poster) == 0
+    logged = json.loads(open(os.path.join(root, "logs",
+                                          "award_posted.jsonl")).read())
+    assert logged["linkedin_post_urn"] == "urn:li:share:exec1"
+    assert logged["linkedin_post_url"].endswith("urn:li:share:exec1/")
+    assert logged["company_name"] == "Acme Federal Solutions LLC"
+    assert logged["executive_candidates"][0]["name"] == "Jane Doe"
+    assert logged["executive_tagging_status"] == "pending"
 
 
 def test_docs_name_the_new_secret_and_the_schedule():
