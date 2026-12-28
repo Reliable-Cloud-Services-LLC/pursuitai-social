@@ -1,6 +1,21 @@
 {
   "version": 1,
   "note": "UEI to LinkedIn organization, plus owner-confirmed people. Automatic matches never overwrite source override or blocked.",
-  "organizations": {},
+  "organizations": {
+    "SWE8F49DY4B4": {
+      "uei": "SWE8F49DY4B4",
+      "recipient_name": "NEXTROW INC",
+      "organization_urn": "urn:li:organization:2341274",
+      "localized_name": "NextRow Digital",
+      "vanity_name": "nextrow",
+      "linkedin_website": "https://www.nextrow.com",
+      "sam_website": "https://www.nextrow.com",
+      "sam_domain": "nextrow.com",
+      "source": "verified",
+      "verified_at": "2026-12-28T23:02:47.940813+00:00",
+      "blocked": false,
+      "note": ""
+    }
+  },
   "people": {}
 }
