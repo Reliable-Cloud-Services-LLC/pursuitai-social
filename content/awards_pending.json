@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-29",
+  "topic": "awards",
+  "format": "card",
+  "kind": "awards",
+  "cursor_advance_to": null,
+  "posts": [
+    {
+      "id": "18006e96-e735-49ae-b06e-34ad6b8d2033",
+      "dedupe_key": "18006e96-e735-49ae-b06e-34ad6b8d2033",
+      "fallback_key": "2023H226F00058|NNG15SD74B|Department of the Treasury",
+      "generated_unique_award_id": "CONT_AWD_2023H226F00058_2050_NNG15SD74B_8000",
+      "piid": "2023H226F00058",
+      "parent_award_piid": "NNG15SD74B",
+      "awarding_agency": "Department of the Treasury",
+      "slug": "software-information-resource-corp-internal-revenue-service-2023h226f00058-491b2739",
+      "is_task_order": true,
+      "contract_vehicle": "NASA SEWP V",
+      "action_date": "2026-09-22",
+      "first_seen_at": "2026-11-21T00:00:00Z",
+      "first_published_at": "2026-11-21T06:44:20.756861Z",
+      "recipient_name": "SOFTWARE INFORMATION RESOURCE CORP.",
+      "recipient_uei": "EJJMMJHYDFH6",
+      "recipient_website": "https://sirc.net",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "",
+      "company_linkedin_url": "",
+      "executive_candidates": [
+        {
+          "name": "Ajay Gandhi",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "Bhavna Gandhi",
+          "title": "Principal",
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] SOFTWARE INFORMATION RESOURCE CORP.\n  website: https://sirc.net (feed recipient_website)\n  company tag: plain (no_match)\n  executives:\n    - Ajay Gandhi, Vice President (sam_poc)\n    - Bhavna Gandhi, Principal (sam_poc)",
+      "obligation": 1497026.14,
+      "ceiling": null,
+      "naics_code": "541519",
+      "naics_description": "OTHER COMPUTER RELATED SERVICES",
+      "summary": "The Internal Revenue Service awarded a task order to Software Information Resource Corp. under the NASA SEWP V contract vehicle for computer-related services. The task order, signed on September 22, 2026, and released publicly in November 2026, carries an obligation of approximately $1.5 million and runs through September 24, 2027. The award was set aside for small businesses and resulted from full and open competition.\n\nThe work involves providing an investigative forensic processing, analytics, review, and e-discovery platform to support the agency's information technology and help desk operations. Software Information Resource Corp. was selected through competitive procedures to deliver these services under the existing NASA SEWP V vehicle.",
+      "set_aside": "SMALL BUSINESS SET ASIDE - TOTAL",
+      "extent_competed": "FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES",
+      "offers_received": 4,
+      "offers_review": "Offers received: 4 \u2192 'Won over 3 other NASA SEWP V holders'",
+      "text_linkedin": "A task order for SOFTWARE INFORMATION RESOURCE CORP. from Department of the Treasury under NASA SEWP V was recently released.\n\nIt was signed on September 22, 2026.\n\nThe public record is dated November 21, 2026.\n\nThe obligated amount is $1,497,026.14.\n\nWon over 3 other NASA SEWP V holders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 2023H226F00058. Parent award PIID NNG15SD74B.\n\nSet-aside: SMALL BUSINESS SET ASIDE - TOTAL.\n\nCompetition: FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES.\n\nThe Internal Revenue Service awarded a task order to Software Information Resource Corp. under the NASA SEWP V contract vehicle for computer-related services. The task order, signed on September 22, 2026, and released publicly in November 2026, carries an obligation of approximately $1.5 million and runs through September 24, 2027. The award was set aside for small businesses and resulted from full and open competition. The work involves providing an investigative forensic processing, analytics, review, and e-discovery platform to support the agency's information technology and help desk operations. Software Information Resource Corp. was selected through competitive procedures to deliver these services under the existing NASA SEWP V vehicle.\n\nAward details:\nhttps://pursuitai.net/awards/software-information-resource-corp-internal-revenue-service-2023h226f00058-491b2739?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "A task order for SOFTWARE INFORMATION RESOURCE CORP. from Department of the Treasury under NASA SEWP V was recently released.\n\nIt was signed on September 22, 2026.\n\nThe public record is dated November 21, 2026.\n\nThe obligated amount is $1,497,026.14.\n\nWon over 3 other NASA SEWP V holders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 2023H226F00058. Parent award PIID NNG15SD74B.\n\nSet-aside: SMALL BUSINESS SET ASIDE - TOTAL.\n\nCompetition: FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES.\n\nThe Internal Revenue Service awarded a task order to Software Information Resource Corp. under the NASA SEWP V contract vehicle for computer-related services. The task order, signed on September 22, 2026, and released publicly in November 2026, carries an obligation of approximately $1.5 million and runs through September 24, 2027. The award was set aside for small businesses and resulted from full and open competition. The work involves providing an investigative forensic processing, analytics, review, and e-discovery platform to support the agency's information technology and help desk operations. Software Information Resource Corp. was selected through competitive procedures to deliver these services under the existing NASA SEWP V vehicle.\n\nAward details:\nhttps://pursuitai.net/awards/software-information-resource-corp-internal-revenue-service-2023h226f00058-491b2739?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: none (no_match). The post uses the plain legal name.\nSAM domain sirc.net.\nChecked vanities: software-information-resource-corp, softwareinformationresourcecorp, software-information-resource, softwareinformationresource, software, softwareinformation, software-information.\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Ajay Gandhi, Vice President (sam_poc)\n- Bhavna Gandhi, Principal (sam_poc)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei EJJMMJHYDFH6 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "plain",
+          "reason": "no_match",
+          "source": "",
+          "sam_website": "https://sirc.net",
+          "sam_domain": "sirc.net",
+          "feed_linkedin_url": "",
+          "checked": [
+            "software-information-resource-corp",
+            "softwareinformationresourcecorp",
+            "software-information-resource",
+            "softwareinformationresource",
+            "software",
+            "softwareinformation",
+            "software-information"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Ajay Gandhi",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Bhavna Gandhi",
+            "title": "Principal",
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Ajay Gandhi",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Bhavna Gandhi",
+            "title": "Principal",
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_software-information-resource-corp-internal-revenue-service-2023h226f00058-491b2739.png",
+      "url": "https://pursuitai.net/awards/software-information-resource-corp-internal-revenue-service-2023h226f00058-491b2739?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "SOFTWARE INFORMATION RESOURCE CORP. \u2014 $1,497,026.14 obligated"
+    },
+    {
+      "id": "89047359-e7d1-48a4-a0eb-8f12805c287e",
+      "dedupe_key": "89047359-e7d1-48a4-a0eb-8f12805c287e",
+      "fallback_key": "FA282326F0161|NNG15SC82B|Department of Defense",
+      "generated_unique_award_id": "CONT_AWD_FA282326F0161_9700_NNG15SC82B_8000",
+      "piid": "FA282326F0161",
+      "parent_award_piid": "NNG15SC82B",
+      "awarding_agency": "Department of Defense",
+      "slug": "new-tech-solutions-inc-department-of-the-air-force-fa282326f0161-8e841975",
+      "is_task_order": true,
+      "contract_vehicle": "NASA SEWP V",
+      "action_date": "2026-08-07",
+      "first_seen_at": "2026-11-17T00:00:00Z",
+      "first_published_at": "2026-11-18T06:43:14.504636Z",
+      "recipient_name": "NEW TECH SOLUTIONS, INC.",
+      "recipient_uei": "XK11LLUL61A7",
+      "recipient_website": "http://www.ntsca.com",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "https://www.linkedin.com/company/new-tech-solutions-inc/",
+      "company_linkedin_url": "https://www.linkedin.com/company/new-tech-solutions-inc/",
+      "executive_candidates": [
+        {
+          "name": "Vijay Kumar",
+          "title": "CEO",
+          "role_category": "ceo",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "sba_principal",
+          "confirmed": false
+        },
+        {
+          "name": "Rajesh Patel",
+          "title": "President",
+          "role_category": "president",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "sba_principal",
+          "confirmed": false
+        },
+        {
+          "name": "Select Job Title",
+          "title": "Vice President of Sales SLED",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] NEW TECH SOLUTIONS, INC.\n  website: http://www.ntsca.com (feed recipient_website)\n  company tag: plain (no_match)\n  executives:\n    - Vijay Kumar, CEO (sba_principal)\n    - Rajesh Patel, President (sba_principal)\n    - Select Job Title, Vice President of Sales SLED (website)",
+      "obligation": 1456012.86,
+      "ceiling": null,
+      "naics_code": "541519",
+      "naics_description": "OTHER COMPUTER RELATED SERVICES",
+      "summary": "The Department of the Air Force awarded a task order to New Tech Solutions, Inc. under the NASA SEWP V contract vehicle for digital network products and related services. The task order, signed on August 7, 2026, obligates $1,456,012.86 and runs through October 20, 2026. The work involves other computer-related services in support of Air Force operations.\n\nThe task order was awarded following full and open competition after exclusion of certain sources. New Tech Solutions, Inc. was selected to provide network hardware and software solutions to meet the Air Force's requirements.",
+      "set_aside": "",
+      "extent_competed": "FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES",
+      "offers_received": 8,
+      "offers_review": "Offers received: 8 \u2192 'Won over 7 other NASA SEWP V holders'",
+      "text_linkedin": "A task order for NEW TECH SOLUTIONS, INC. from Department of Defense under NASA SEWP V was recently released.\n\nIt was signed on August 7, 2026.\n\nThe public record is dated November 17, 2026.\n\nThe obligated amount is $1,456,012.86.\n\nWon over 7 other NASA SEWP V holders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID FA282326F0161. Parent award PIID NNG15SC82B.\n\nCompetition: FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES.\n\nThe Department of the Air Force awarded a task order to New Tech Solutions, Inc. under the NASA SEWP V contract vehicle for digital network products and related services. The task order, signed on August 7, 2026, obligates $1,456,012.86 and runs through October 20, 2026. The work involves other computer-related services in support of Air Force operations. The task order was awarded following full and open competition after exclusion of certain sources. New Tech Solutions, Inc. was selected to provide network hardware and software solutions to meet the Air Force's requirements.\n\nAward details:\nhttps://pursuitai.net/awards/new-tech-solutions-inc-department-of-the-air-force-fa282326f0161-8e841975?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "A task order for NEW TECH SOLUTIONS, INC. from Department of Defense under NASA SEWP V was recently released.\n\nIt was signed on August 7, 2026.\n\nThe public record is dated November 17, 2026.\n\nThe obligated amount is $1,456,012.86.\n\nWon over 7 other NASA SEWP V holders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID FA282326F0161. Parent award PIID NNG15SC82B.\n\nCompetition: FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES.\n\nThe Department of the Air Force awarded a task order to New Tech Solutions, Inc. under the NASA SEWP V contract vehicle for digital network products and related services. The task order, signed on August 7, 2026, obligates $1,456,012.86 and runs through October 20, 2026. The work involves other computer-related services in support of Air Force operations. The task order was awarded following full and open competition after exclusion of certain sources. New Tech Solutions, Inc. was selected to provide network hardware and software solutions to meet the Air Force's requirements.\n\nAward details:\nhttps://pursuitai.net/awards/new-tech-solutions-inc-department-of-the-air-force-fa282326f0161-8e841975?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: none (no_match). The post uses the plain legal name.\nSAM domain ntsca.com.\nChecked vanities: new-tech-solutions-inc, newtechsolutionsinc, new-tech-solutions, newtechsolutions, newtech, new-tech.\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Vijay Kumar, CEO (sba_principal)\n- Rajesh Patel, President (sba_principal)\n- Select Job Title, Vice President of Sales SLED (website)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei XK11LLUL61A7 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "plain",
+          "reason": "no_match",
+          "source": "",
+          "sam_website": "http://www.ntsca.com",
+          "sam_domain": "ntsca.com",
+          "feed_linkedin_url": "https://www.linkedin.com/company/new-tech-solutions-inc/",
+          "checked": [
+            "new-tech-solutions-inc",
+            "newtechsolutionsinc",
+            "new-tech-solutions",
+            "newtechsolutions",
+            "newtech",
+            "new-tech"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Vijay Kumar",
+            "title": "CEO",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sba_principal",
+            "confirmed": false
+          },
+          {
+            "name": "Rajesh Patel",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sba_principal",
+            "confirmed": false
+          },
+          {
+            "name": "Select Job Title",
+            "title": "Vice President of Sales SLED",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Vijay Kumar",
+            "title": "CEO",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sba_principal",
+            "confirmed": false
+          },
+          {
+            "name": "Rajesh Patel",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sba_principal",
+            "confirmed": false
+          },
+          {
+            "name": "Select Job Title",
+            "title": "Vice President of Sales SLED",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_new-tech-solutions-inc-department-of-the-air-force-fa282326f0161-8e841975.png",
+      "url": "https://pursuitai.net/awards/new-tech-solutions-inc-department-of-the-air-force-fa282326f0161-8e841975?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "NEW TECH SOLUTIONS, INC. \u2014 $1,456,012.86 obligated"
+    },
+    {
+      "id": "37726380-e1e4-4a30-a760-bb38f146942d",
+      "dedupe_key": "37726380-e1e4-4a30-a760-bb38f146942d",
+      "fallback_key": "15JC1V27F00000023|NNG15SD74B|JUSTICE, DEPARTMENT OF",
+      "generated_unique_award_id": "CONT_AWD_15JC1V27F00000023_1501_NNG15SD74B_8000",
+      "piid": "15JC1V27F00000023",
+      "parent_award_piid": "NNG15SD74B",
+      "awarding_agency": "JUSTICE, DEPARTMENT OF",
+      "slug": "software-information-resource-corp-offices-boards-and-divisions-15jc1v27f00000023-25dd7868",
+      "is_task_order": true,
+      "contract_vehicle": "NASA SEWP V",
+      "action_date": "2026-11-19",
+      "first_seen_at": "2026-11-19T17:16:59Z",
+      "first_published_at": "2026-11-20T06:43:27.023602Z",
+      "recipient_name": "SOFTWARE INFORMATION RESOURCE CORP.",
+      "recipient_uei": "EJJMMJHYDFH6",
+      "recipient_website": "https://sirc.net",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "",
+      "company_linkedin_url": "",
+      "executive_candidates": [
+        {
+          "name": "Ajay Gandhi",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "Bhavna Gandhi",
+          "title": "Principal",
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] SOFTWARE INFORMATION RESOURCE CORP.\n  website: https://sirc.net (feed recipient_website)\n  company tag: plain (no_match)\n  executives:\n    - Ajay Gandhi, Vice President (sam_poc)\n    - Bhavna Gandhi, Principal (sam_poc)",
+      "obligation": 258287.21,
+      "ceiling": 1455989.0,
+      "naics_code": "541519",
+      "naics_description": "OTHER COMPUTER RELATED SERVICES",
+      "summary": "The Department of Justice has awarded a task order to Software Information Resource Corp. under the NASA SEWP V contract vehicle for computer-related services. Signed on November 19, 2026, the task order carries an initial obligation of $258,287.21 against a ceiling of $1,455,989.00 and runs through November 21, 2027. The award was set aside for small businesses and resulted from full and open competition.\n\nThe work involves support and upgrades for business application software serving the Civil Division. Software Information Resource Corp., identified by UEI EJJMMJHYDFH6, was selected through competitive procedures to provide these information technology services.",
+      "set_aside": "SMALL BUSINESS SET ASIDE - TOTAL",
+      "extent_competed": "FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES",
+      "offers_received": 3,
+      "offers_review": "Offers received: 3 \u2192 'Won over 2 other NASA SEWP V holders'",
+      "text_linkedin": "SOFTWARE INFORMATION RESOURCE CORP. received a task order from JUSTICE, DEPARTMENT OF under NASA SEWP V.\n\nIt is valued at up to $1,455,989.\n\nThe obligated amount is $258,287.21.\n\nWon over 2 other NASA SEWP V holders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 15JC1V27F00000023. Parent award PIID NNG15SD74B.\n\nSet-aside: SMALL BUSINESS SET ASIDE - TOTAL.\n\nCompetition: FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES.\n\nThe Department of Justice has awarded a task order to Software Information Resource Corp. under the NASA SEWP V contract vehicle for computer-related services. Signed on November 19, 2026, the task order carries an initial obligation of $258,287.21 against a ceiling of $1,455,989.00 and runs through November 21, 2027. The award was set aside for small businesses and resulted from full and open competition. The work involves support and upgrades for business application software serving the Civil Division. Software Information Resource Corp., identified by UEI EJJMMJHYDFH6, was selected through competitive procedures to provide these information technology services.\n\nAward details:\nhttps://pursuitai.net/awards/software-information-resource-corp-offices-boards-and-divisions-15jc1v27f00000023-25dd7868?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "SOFTWARE INFORMATION RESOURCE CORP. received a task order from JUSTICE, DEPARTMENT OF under NASA SEWP V.\n\nIt is valued at up to $1,455,989.\n\nThe obligated amount is $258,287.21.\n\nWon over 2 other NASA SEWP V holders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 15JC1V27F00000023. Parent award PIID NNG15SD74B.\n\nSet-aside: SMALL BUSINESS SET ASIDE - TOTAL.\n\nCompetition: FULL AND OPEN COMPETITION AFTER EXCLUSION OF SOURCES.\n\nThe Department of Justice has awarded a task order to Software Information Resource Corp. under the NASA SEWP V contract vehicle for computer-related services. Signed on November 19, 2026, the task order carries an initial obligation of $258,287.21 against a ceiling of $1,455,989.00 and runs through November 21, 2027. The award was set aside for small businesses and resulted from full and open competition. The work involves support and upgrades for business application software serving the Civil Division. Software Information Resource Corp., identified by UEI EJJMMJHYDFH6, was selected through competitive procedures to provide these information technology services.\n\nAward details:\nhttps://pursuitai.net/awards/software-information-resource-corp-offices-boards-and-divisions-15jc1v27f00000023-25dd7868?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: none (no_match). The post uses the plain legal name.\nSAM domain sirc.net.\nChecked vanities: software-information-resource-corp, softwareinformationresourcecorp, software-information-resource, softwareinformationresource, software, softwareinformation, software-information.\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Ajay Gandhi, Vice President (sam_poc)\n- Bhavna Gandhi, Principal (sam_poc)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei EJJMMJHYDFH6 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "plain",
+          "reason": "no_match",
+          "source": "",
+          "sam_website": "https://sirc.net",
+          "sam_domain": "sirc.net",
+          "feed_linkedin_url": "",
+          "checked": [
+            "software-information-resource-corp",
+            "softwareinformationresourcecorp",
+            "software-information-resource",
+            "softwareinformationresource",
+            "software",
+            "softwareinformation",
+            "software-information"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Ajay Gandhi",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Bhavna Gandhi",
+            "title": "Principal",
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Ajay Gandhi",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Bhavna Gandhi",
+            "title": "Principal",
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_software-information-resource-corp-offices-boards-and-divisions-15jc1v27f00000023-25dd7868.png",
+      "url": "https://pursuitai.net/awards/software-information-resource-corp-offices-boards-and-divisions-15jc1v27f00000023-25dd7868?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "SOFTWARE INFORMATION RESOURCE CORP. \u2014 Up to $1,455,989"
+    }
+  ]
+}
