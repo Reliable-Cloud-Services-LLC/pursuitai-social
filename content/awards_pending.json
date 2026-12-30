@@ -1,0 +1,576 @@
+{
+  "date": "2026-12-30",
+  "topic": "awards",
+  "format": "card",
+  "kind": "awards",
+  "cursor_advance_to": null,
+  "posts": [
+    {
+      "id": "54819933-6414-4c98-854d-4db886f521fa",
+      "dedupe_key": "54819933-6414-4c98-854d-4db886f521fa",
+      "fallback_key": "80TECH27F0018|80TECH26A0008|NATIONAL AERONAUTICS AND SPACE ADMINISTRATION",
+      "generated_unique_award_id": "CONT_AWD_80TECH27F0018_8000_80TECH26A0008_8000",
+      "piid": "80TECH27F0018",
+      "parent_award_piid": "80TECH26A0008",
+      "awarding_agency": "NATIONAL AERONAUTICS AND SPACE ADMINISTRATION",
+      "slug": "carahsoft-technology-corp-national-aeronautics-and-space-administr-80tech27f0018-62bd4e07",
+      "is_task_order": false,
+      "contract_vehicle": "NASA SEWP VI",
+      "action_date": "2026-11-16",
+      "first_seen_at": "2026-11-16T17:36:18Z",
+      "first_published_at": "2026-11-18T06:43:16.311963Z",
+      "recipient_name": "CARAHSOFT TECHNOLOGY CORP.",
+      "recipient_uei": "DT8KJHZXVJH5",
+      "recipient_website": "http://www.carahsoft.com",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "https://www.linkedin.com/company/carahsoft/",
+      "company_linkedin_url": "https://www.linkedin.com/company/carahsoft/",
+      "executive_candidates": [
+        {
+          "name": "Data Evolution",
+          "title": "President",
+          "role_category": "president",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://www.carahsoft.com/solve/records-management"
+        },
+        {
+          "name": "Ryan Lougheed",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://www.carahsoft.com/solve/records-management"
+        },
+        {
+          "name": "Maintain Use",
+          "title": "Capture",
+          "role_category": "growth",
+          "role": "growth",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://www.carahsoft.com/solve/records-management"
+        },
+        {
+          "name": "Austin Whitney",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "CRAIG ABOD",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] CARAHSOFT TECHNOLOGY CORP.\n  website: http://www.carahsoft.com (feed recipient_website)\n  company tag: verified vanity=carahsoft urn:li:organization:46109 https://www.linkedin.com/company/carahsoft/\n  executives:\n    - Data Evolution, President (website)\n    - Ryan Lougheed, Vice President (website)\n    - Maintain Use, Capture (website)\n    - Austin Whitney, other (sam_poc)\n    - CRAIG ABOD, other (sam_poc)",
+      "obligation": 1442141.62,
+      "ceiling": 1442141.62,
+      "naics_code": "511210",
+      "naics_description": "SOFTWARE PUBLISHERS",
+      "summary": "NASA awarded Carahsoft Technology Corp. a blanket purchase agreement call under the NASA SEWP VI contract vehicle for ServiceNow software subscriptions. The agreement, signed on November 16, 2026, has an obligation and ceiling of approximately $1.44 million and runs through July 1, 2027. The purchase supports NASA headquarters operations and was awarded following full and open competition.\n\nThis blanket purchase agreement call represents a specific order placed against the existing SEWP VI vehicle, which streamlines the acquisition of commercial information technology solutions for NASA and other federal agencies. The work falls under software publishing and business application development services.",
+      "set_aside": "",
+      "extent_competed": "FULL AND OPEN COMPETITION",
+      "offers_received": null,
+      "offers_review": "Offers received: n/a (omitted)",
+      "text_linkedin": "@[Carahsoft](urn:li:organization:46109)\n\nCARAHSOFT TECHNOLOGY CORP. was awarded a contract by NATIONAL AERONAUTICS AND SPACE ADMINISTRATION under NASA SEWP VI.\n\nThe obligated amount is $1,442,141.62.\n\nNAICS 511210 (SOFTWARE PUBLISHERS). PIID 80TECH27F0018. Parent award PIID 80TECH26A0008.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nNASA awarded Carahsoft Technology Corp. a blanket purchase agreement call under the NASA SEWP VI contract vehicle for ServiceNow software subscriptions. The agreement, signed on November 16, 2026, has an obligation and ceiling of approximately $1.44 million and runs through July 1, 2027. The purchase supports NASA headquarters operations and was awarded following full and open competition. This blanket purchase agreement call represents a specific order placed against the existing SEWP VI vehicle, which streamlines the acquisition of commercial information technology solutions for NASA and other federal agencies. The work falls under software publishing and business application development services.\n\nAward details:\nhttps://pursuitai.net/awards/carahsoft-technology-corp-national-aeronautics-and-space-administr-80tech27f0018-62bd4e07?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "CARAHSOFT TECHNOLOGY CORP. was awarded a contract by NATIONAL AERONAUTICS AND SPACE ADMINISTRATION under NASA SEWP VI.\n\nThe obligated amount is $1,442,141.62.\n\nNAICS 511210 (SOFTWARE PUBLISHERS). PIID 80TECH27F0018. Parent award PIID 80TECH26A0008.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nNASA awarded Carahsoft Technology Corp. a blanket purchase agreement call under the NASA SEWP VI contract vehicle for ServiceNow software subscriptions. The agreement, signed on November 16, 2026, has an obligation and ceiling of approximately $1.44 million and runs through July 1, 2027. The purchase supports NASA headquarters operations and was awarded following full and open competition. This blanket purchase agreement call represents a specific order placed against the existing SEWP VI vehicle, which streamlines the acquisition of commercial information technology solutions for NASA and other federal agencies. The work falls under software publishing and business application development services.\n\nAward details:\nhttps://pursuitai.net/awards/carahsoft-technology-corp-national-aeronautics-and-space-administr-80tech27f0018-62bd4e07?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: Carahsoft (urn:li:organization:46109)\nVerified: SAM domain carahsoft.com matches LinkedIn website https://www.carahsoft.com/ (vanity carahsoft, source verified, looked up this run, 2026-12-30T19:56:18.932398+00:00).\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Data Evolution, President (website)\n- Ryan Lougheed, Vice President (website)\n- Maintain Use, Capture (website)\n- Austin Whitney, other (sam_poc)\n- CRAIG ABOD, other (sam_poc)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei DT8KJHZXVJH5 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "matched",
+          "reason": "",
+          "source": "verified",
+          "organization_urn": "urn:li:organization:46109",
+          "localized_name": "Carahsoft",
+          "vanity_name": "carahsoft",
+          "linkedin_website": "https://www.carahsoft.com/",
+          "sam_website": "http://www.carahsoft.com",
+          "sam_domain": "carahsoft.com",
+          "feed_linkedin_url": "https://www.linkedin.com/company/carahsoft/",
+          "verified_at": "2026-12-30T19:56:18.932398+00:00",
+          "note": "",
+          "reused": false,
+          "checked": [
+            "carahsoft",
+            "carahsoft-technology-corp",
+            "carahsofttechnologycorp",
+            "carahsoft-technology",
+            "carahsofttechnology"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Data Evolution",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.carahsoft.com/solve/records-management"
+          },
+          {
+            "name": "Ryan Lougheed",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.carahsoft.com/solve/records-management"
+          },
+          {
+            "name": "Maintain Use",
+            "title": "Capture",
+            "role_category": "growth",
+            "role": "growth",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.carahsoft.com/solve/records-management"
+          },
+          {
+            "name": "Austin Whitney",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "CRAIG ABOD",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Data Evolution",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.carahsoft.com/solve/records-management"
+          },
+          {
+            "name": "Ryan Lougheed",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.carahsoft.com/solve/records-management"
+          },
+          {
+            "name": "Maintain Use",
+            "title": "Capture",
+            "role_category": "growth",
+            "role": "growth",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.carahsoft.com/solve/records-management"
+          },
+          {
+            "name": "Austin Whitney",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "CRAIG ABOD",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_carahsoft-technology-corp-national-aeronautics-and-space-administr-80tech27f0018-62bd4e07.png",
+      "url": "https://pursuitai.net/awards/carahsoft-technology-corp-national-aeronautics-and-space-administr-80tech27f0018-62bd4e07?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "CARAHSOFT TECHNOLOGY CORP. \u2014 $1,442,141.62 obligated"
+    },
+    {
+      "id": "dcbda90c-ea0d-48e0-8756-c2363a970216",
+      "dedupe_key": "dcbda90c-ea0d-48e0-8756-c2363a970216",
+      "fallback_key": "12319827F5000|47QTCA19D000U|AGRICULTURE, DEPARTMENT OF",
+      "generated_unique_award_id": "CONT_AWD_12319827F5000_12F2_47QTCA19D000U_4732",
+      "piid": "12319827F5000",
+      "parent_award_piid": "47QTCA19D000U",
+      "awarding_agency": "AGRICULTURE, DEPARTMENT OF",
+      "slug": "field-data-technology-llc-food-and-nutrition-service-12319827f5000-17f323d0",
+      "is_task_order": true,
+      "contract_vehicle": "GSA MAS",
+      "action_date": "2026-11-13",
+      "first_seen_at": "2026-11-13T19:56:16Z",
+      "first_published_at": "2026-11-18T06:43:17.953039Z",
+      "recipient_name": "FIELD DATA TECHNOLOGY LLC",
+      "recipient_uei": "V4KKTRM9UA27",
+      "recipient_website": "http://www.fielddatatech.com",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "https://www.linkedin.com/company/field-data-technology/",
+      "company_linkedin_url": "https://www.linkedin.com/company/field-data-technology/",
+      "executive_candidates": [
+        {
+          "name": "Vikash Gupta",
+          "title": "President",
+          "role_category": "president",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://fielddatatech.com/about/"
+        },
+        {
+          "name": "La-Nette Sugars",
+          "title": "Vice President of Operations",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://fielddatatech.com/about/"
+        }
+      ],
+      "tagging_summary": "[awards] FIELD DATA TECHNOLOGY LLC\n  website: http://www.fielddatatech.com (feed recipient_website)\n  company tag: verified vanity=field-data-technology urn:li:organization:2686065 https://www.linkedin.com/company/field-data-technology/\n  executives:\n    - Vikash Gupta, President (website)\n    - La-Nette Sugars, Vice President of Operations (website)",
+      "obligation": 1424315.3,
+      "ceiling": 1424315.3,
+      "naics_code": "541511",
+      "naics_description": "CUSTOM COMPUTER PROGRAMMING SERVICES",
+      "summary": "The Department of Agriculture's Food and Nutrition Service awarded a task order to Field Data Technology LLC under the GSA Multiple Award Schedule for custom computer programming services. Signed on November 13, 2026, the task order carries an obligation of $1,424,315.30 and runs through April 30, 2027. The work supports the Retailer Service Center, which assists retailers authorized to accept Supplemental Nutrition Assistance Program benefits and those seeking authorization.\n\nThe task order was awarded through full and open competition. Services provided include call center operations and processing of retail-related functions that support the SNAP program's retailer network.",
+      "set_aside": "",
+      "extent_competed": "FULL AND OPEN COMPETITION",
+      "offers_received": 1,
+      "offers_review": "Offers received: 1 (omitted)",
+      "text_linkedin": "@[Field Data Technology](urn:li:organization:2686065)\n\nFIELD DATA TECHNOLOGY LLC received a task order from AGRICULTURE, DEPARTMENT OF under GSA MAS.\n\nThe obligated amount is $1,424,315.30.\n\nNAICS 541511 (CUSTOM COMPUTER PROGRAMMING SERVICES). PIID 12319827F5000. Parent award PIID 47QTCA19D000U.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nThe Department of Agriculture's Food and Nutrition Service awarded a task order to Field Data Technology LLC under the GSA Multiple Award Schedule for custom computer programming services. Signed on November 13, 2026, the task order carries an obligation of $1,424,315.30 and runs through April 30, 2027. The work supports the Retailer Service Center, which assists retailers authorized to accept Supplemental Nutrition Assistance Program benefits and those seeking authorization. The task order was awarded through full and open competition. Services provided include call center operations and processing of retail-related functions that support the SNAP program's retailer network.\n\nAward details:\nhttps://pursuitai.net/awards/field-data-technology-llc-food-and-nutrition-service-12319827f5000-17f323d0?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "FIELD DATA TECHNOLOGY LLC received a task order from AGRICULTURE, DEPARTMENT OF under GSA MAS.\n\nThe obligated amount is $1,424,315.30.\n\nNAICS 541511 (CUSTOM COMPUTER PROGRAMMING SERVICES). PIID 12319827F5000. Parent award PIID 47QTCA19D000U.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nThe Department of Agriculture's Food and Nutrition Service awarded a task order to Field Data Technology LLC under the GSA Multiple Award Schedule for custom computer programming services. Signed on November 13, 2026, the task order carries an obligation of $1,424,315.30 and runs through April 30, 2027. The work supports the Retailer Service Center, which assists retailers authorized to accept Supplemental Nutrition Assistance Program benefits and those seeking authorization. The task order was awarded through full and open competition. Services provided include call center operations and processing of retail-related functions that support the SNAP program's retailer network.\n\nAward details:\nhttps://pursuitai.net/awards/field-data-technology-llc-food-and-nutrition-service-12319827f5000-17f323d0?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: Field Data Technology (urn:li:organization:2686065)\nVerified: SAM domain fielddatatech.com matches LinkedIn website http://www.fielddatatech.com (vanity field-data-technology, source verified, looked up this run, 2026-12-30T19:56:23.341670+00:00).\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Vikash Gupta, President (website)\n- La-Nette Sugars, Vice President of Operations (website)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei V4KKTRM9UA27 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "matched",
+          "reason": "",
+          "source": "verified",
+          "organization_urn": "urn:li:organization:2686065",
+          "localized_name": "Field Data Technology",
+          "vanity_name": "field-data-technology",
+          "linkedin_website": "http://www.fielddatatech.com",
+          "sam_website": "http://www.fielddatatech.com",
+          "sam_domain": "fielddatatech.com",
+          "feed_linkedin_url": "",
+          "verified_at": "2026-12-30T19:56:23.341670+00:00",
+          "note": "",
+          "reused": false,
+          "checked": [
+            "field-data-technology-llc",
+            "fielddatatechnologyllc",
+            "field-data-technology",
+            "fielddatatechnology",
+            "field",
+            "fielddata",
+            "field-data"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Vikash Gupta",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://fielddatatech.com/about/"
+          },
+          {
+            "name": "La-Nette Sugars",
+            "title": "Vice President of Operations",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://fielddatatech.com/about/"
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Vikash Gupta",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://fielddatatech.com/about/"
+          },
+          {
+            "name": "La-Nette Sugars",
+            "title": "Vice President of Operations",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://fielddatatech.com/about/"
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_field-data-technology-llc-food-and-nutrition-service-12319827f5000-17f323d0.png",
+      "url": "https://pursuitai.net/awards/field-data-technology-llc-food-and-nutrition-service-12319827f5000-17f323d0?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "FIELD DATA TECHNOLOGY LLC \u2014 $1,424,315.30 obligated"
+    },
+    {
+      "id": "ce30f914-746b-4047-b073-abf4ba8573c4",
+      "dedupe_key": "ce30f914-746b-4047-b073-abf4ba8573c4",
+      "fallback_key": "36C25927D0003||VETERANS AFFAIRS, DEPARTMENT OF",
+      "generated_unique_award_id": "",
+      "piid": "36C25927D0003",
+      "parent_award_piid": "",
+      "awarding_agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "slug": "v3gate-llc-veterans-affairs-department-of-36c25927d0003-b9bfa3c1",
+      "is_task_order": false,
+      "contract_vehicle": "",
+      "action_date": "2026-11-13",
+      "first_seen_at": "2026-11-13T15:17:05Z",
+      "first_published_at": "2026-11-19T06:44:35.270291Z",
+      "recipient_name": "V3GATE, LLC",
+      "recipient_uei": "J4KHM5JY79E3",
+      "recipient_website": "https://v3gate.com",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "https://www.linkedin.com/company/v3gate/",
+      "company_linkedin_url": "https://www.linkedin.com/company/v3gate/",
+      "executive_candidates": [
+        {
+          "name": "Oscar Valdez",
+          "title": "Chief Executive Officer",
+          "role_category": "ceo",
+          "role": "executive",
+          "linkedin_url": "https://www.linkedin.com/in/oscar-valdez-57121119",
+          "source": "website",
+          "confirmed": false,
+          "profile_url": "https://www.linkedin.com/in/oscar-valdez-57121119",
+          "source_url": "https://v3gate.com/leadership"
+        },
+        {
+          "name": "Tad Rzonca",
+          "title": "CHIEF EXECUTIVE OFFICER",
+          "role_category": "ceo",
+          "role": "executive",
+          "linkedin_url": "https://www.linkedin.com/in/tad-rzonca-3204a32",
+          "source": "website",
+          "confirmed": false,
+          "profile_url": "https://www.linkedin.com/in/tad-rzonca-3204a32"
+        },
+        {
+          "name": "John Rienzo",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": "https://www.linkedin.com/in/jrienzo1",
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://v3gate.com/leadership",
+          "profile_url": "https://www.linkedin.com/in/jrienzo1"
+        },
+        {
+          "name": "Maria Fahmi",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": "https://www.linkedin.com/in/maria-fahmi-46480669",
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://v3gate.com/leadership",
+          "profile_url": "https://www.linkedin.com/in/maria-fahmi-46480669"
+        },
+        {
+          "name": "Andrew Ryan",
+          "title": "VP, Capture & Proposals",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] V3GATE, LLC\n  website: https://v3gate.com (feed recipient_website)\n  company tag: verified vanity=v3gate urn:li:organization:2268830 https://www.linkedin.com/company/v3gate/\n  executives:\n    - Oscar Valdez, Chief Executive Officer (website, https://www.linkedin.com/in/oscar-valdez-57121119)\n    - Tad Rzonca, CHIEF EXECUTIVE OFFICER (website, https://www.linkedin.com/in/tad-rzonca-3204a32)\n    - John Rienzo, Vice President (website, https://www.linkedin.com/in/jrienzo1)\n    - Maria Fahmi, Vice President (website, https://www.linkedin.com/in/maria-fahmi-46480669)\n    - Andrew Ryan, VP, Capture & Proposals (website)",
+      "obligation": 0.0,
+      "ceiling": 1376715.66,
+      "naics_code": "541519",
+      "naics_description": "OTHER COMPUTER RELATED SERVICES",
+      "summary": "The Department of Veterans Affairs awarded V3GATE, LLC an indefinite delivery vehicle for computer-related services with a ceiling value of approximately $1.38 million. The contract, signed on November 13, 2026, supports VISN-wide PowerScribe operations, including technical assistance and system enhancements.\n\nThe award was competed under the Small Business Administration's 8(a) program. Work under this vehicle will involve business application development and software-as-a-service support for the Veterans Affairs system.",
+      "set_aside": "",
+      "extent_competed": "COMPETED UNDER SAP",
+      "offers_received": 5,
+      "offers_review": "Offers received: 5 \u2192 'Beat 4 other bidders'",
+      "text_linkedin": "@[V3Gate](urn:li:organization:2268830)\n\nV3GATE, LLC was awarded a contract by VETERANS AFFAIRS, DEPARTMENT OF.\n\nIt is valued at up to $1,376,715.66.\n\nBeat 4 other bidders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 36C25927D0003.\n\nCompetition: COMPETED UNDER SAP.\n\nThe Department of Veterans Affairs awarded V3GATE, LLC an indefinite delivery vehicle for computer-related services with a ceiling value of approximately $1.38 million. The contract, signed on November 13, 2026, supports VISN-wide PowerScribe operations, including technical assistance and system enhancements. The award was competed under the Small Business Administration's 8(a) program. Work under this vehicle will involve business application development and software-as-a-service support for the Veterans Affairs system.\n\nAward details:\nhttps://pursuitai.net/awards/v3gate-llc-veterans-affairs-department-of-36c25927d0003-b9bfa3c1?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "V3GATE, LLC was awarded a contract by VETERANS AFFAIRS, DEPARTMENT OF.\n\nIt is valued at up to $1,376,715.66.\n\nBeat 4 other bidders.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 36C25927D0003.\n\nCompetition: COMPETED UNDER SAP.\n\nThe Department of Veterans Affairs awarded V3GATE, LLC an indefinite delivery vehicle for computer-related services with a ceiling value of approximately $1.38 million. The contract, signed on November 13, 2026, supports VISN-wide PowerScribe operations, including technical assistance and system enhancements. The award was competed under the Small Business Administration's 8(a) program. Work under this vehicle will involve business application development and software-as-a-service support for the Veterans Affairs system.\n\nAward details:\nhttps://pursuitai.net/awards/v3gate-llc-veterans-affairs-department-of-36c25927d0003-b9bfa3c1?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: V3Gate (urn:li:organization:2268830)\nVerified: SAM domain v3gate.com matches LinkedIn website http://www.v3gate.com (vanity v3gate, source verified, looked up this run, 2026-12-30T19:56:28.434559+00:00).\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Oscar Valdez, Chief Executive Officer (website, https://www.linkedin.com/in/oscar-valdez-57121119)\n- Tad Rzonca, CHIEF EXECUTIVE OFFICER (website, https://www.linkedin.com/in/tad-rzonca-3204a32)\n- John Rienzo, Vice President (website, https://www.linkedin.com/in/jrienzo1)\n- Maria Fahmi, Vice President (website, https://www.linkedin.com/in/maria-fahmi-46480669)\n- Andrew Ryan, VP, Capture & Proposals (website)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei J4KHM5JY79E3 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "matched",
+          "reason": "",
+          "source": "verified",
+          "organization_urn": "urn:li:organization:2268830",
+          "localized_name": "V3Gate",
+          "vanity_name": "v3gate",
+          "linkedin_website": "http://www.v3gate.com",
+          "sam_website": "https://v3gate.com",
+          "sam_domain": "v3gate.com",
+          "feed_linkedin_url": "https://www.linkedin.com/company/v3gate/",
+          "verified_at": "2026-12-30T19:56:28.434559+00:00",
+          "note": "",
+          "reused": false,
+          "checked": [
+            "v3gate",
+            "v3gate-llc",
+            "v3gatellc"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Oscar Valdez",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/oscar-valdez-57121119",
+            "source": "website",
+            "confirmed": false,
+            "profile_url": "https://www.linkedin.com/in/oscar-valdez-57121119",
+            "source_url": "https://v3gate.com/leadership"
+          },
+          {
+            "name": "Tad Rzonca",
+            "title": "CHIEF EXECUTIVE OFFICER",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/tad-rzonca-3204a32",
+            "source": "website",
+            "confirmed": false,
+            "profile_url": "https://www.linkedin.com/in/tad-rzonca-3204a32"
+          },
+          {
+            "name": "John Rienzo",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/jrienzo1",
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://v3gate.com/leadership",
+            "profile_url": "https://www.linkedin.com/in/jrienzo1"
+          },
+          {
+            "name": "Maria Fahmi",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/maria-fahmi-46480669",
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://v3gate.com/leadership",
+            "profile_url": "https://www.linkedin.com/in/maria-fahmi-46480669"
+          },
+          {
+            "name": "Andrew Ryan",
+            "title": "VP, Capture & Proposals",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Oscar Valdez",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/oscar-valdez-57121119",
+            "source": "website",
+            "confirmed": false,
+            "profile_url": "https://www.linkedin.com/in/oscar-valdez-57121119",
+            "source_url": "https://v3gate.com/leadership"
+          },
+          {
+            "name": "Tad Rzonca",
+            "title": "CHIEF EXECUTIVE OFFICER",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/tad-rzonca-3204a32",
+            "source": "website",
+            "confirmed": false,
+            "profile_url": "https://www.linkedin.com/in/tad-rzonca-3204a32"
+          },
+          {
+            "name": "John Rienzo",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/jrienzo1",
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://v3gate.com/leadership",
+            "profile_url": "https://www.linkedin.com/in/jrienzo1"
+          },
+          {
+            "name": "Maria Fahmi",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": "https://www.linkedin.com/in/maria-fahmi-46480669",
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://v3gate.com/leadership",
+            "profile_url": "https://www.linkedin.com/in/maria-fahmi-46480669"
+          },
+          {
+            "name": "Andrew Ryan",
+            "title": "VP, Capture & Proposals",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_v3gate-llc-veterans-affairs-department-of-36c25927d0003-b9bfa3c1.png",
+      "url": "https://pursuitai.net/awards/v3gate-llc-veterans-affairs-department-of-36c25927d0003-b9bfa3c1?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "V3GATE, LLC \u2014 Up to $1,376,715.66"
+    }
+  ]
+}

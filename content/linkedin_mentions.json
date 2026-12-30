@@ -15,6 +15,48 @@
       "verified_at": "2026-12-28T23:02:47.940813+00:00",
       "blocked": false,
       "note": ""
+    },
+    "DT8KJHZXVJH5": {
+      "uei": "DT8KJHZXVJH5",
+      "recipient_name": "CARAHSOFT TECHNOLOGY CORP.",
+      "organization_urn": "urn:li:organization:46109",
+      "localized_name": "Carahsoft",
+      "vanity_name": "carahsoft",
+      "linkedin_website": "https://www.carahsoft.com/",
+      "sam_website": "http://www.carahsoft.com",
+      "sam_domain": "carahsoft.com",
+      "source": "verified",
+      "verified_at": "2026-12-30T19:56:18.932398+00:00",
+      "blocked": false,
+      "note": ""
+    },
+    "V4KKTRM9UA27": {
+      "uei": "V4KKTRM9UA27",
+      "recipient_name": "FIELD DATA TECHNOLOGY LLC",
+      "organization_urn": "urn:li:organization:2686065",
+      "localized_name": "Field Data Technology",
+      "vanity_name": "field-data-technology",
+      "linkedin_website": "http://www.fielddatatech.com",
+      "sam_website": "http://www.fielddatatech.com",
+      "sam_domain": "fielddatatech.com",
+      "source": "verified",
+      "verified_at": "2026-12-30T19:56:23.341670+00:00",
+      "blocked": false,
+      "note": ""
+    },
+    "J4KHM5JY79E3": {
+      "uei": "J4KHM5JY79E3",
+      "recipient_name": "V3GATE, LLC",
+      "organization_urn": "urn:li:organization:2268830",
+      "localized_name": "V3Gate",
+      "vanity_name": "v3gate",
+      "linkedin_website": "http://www.v3gate.com",
+      "sam_website": "https://v3gate.com",
+      "sam_domain": "v3gate.com",
+      "source": "verified",
+      "verified_at": "2026-12-30T19:56:28.434559+00:00",
+      "blocked": false,
+      "note": ""
     }
   },
   "people": {}
