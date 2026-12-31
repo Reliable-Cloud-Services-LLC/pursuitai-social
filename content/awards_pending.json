@@ -1,0 +1,630 @@
+{
+  "date": "2026-12-31",
+  "topic": "awards",
+  "format": "card",
+  "kind": "awards",
+  "cursor_advance_to": null,
+  "posts": [
+    {
+      "id": "7ad1892c-d239-4439-8717-b7764913fd8f",
+      "dedupe_key": "7ad1892c-d239-4439-8717-b7764913fd8f",
+      "fallback_key": "2099CF27F00006|20341221A00001|Department of the Treasury",
+      "generated_unique_award_id": "CONT_AWD_2099CF27F00006_2001_20341221A00001_2036",
+      "piid": "2099CF27F00006",
+      "parent_award_piid": "20341221A00001",
+      "awarding_agency": "Department of the Treasury",
+      "slug": "deloitte-touche-llp-departmental-offices-2099cf27f00006-7adb8d6f",
+      "is_task_order": false,
+      "contract_vehicle": "",
+      "action_date": "2026-11-06",
+      "first_seen_at": "2026-11-17T00:00:00Z",
+      "first_published_at": "2026-11-18T06:43:19.518414Z",
+      "recipient_name": "DELOITTE & TOUCHE LLP",
+      "recipient_uei": "F9KSDU7L9VP6",
+      "recipient_website": "http://www.deloitte.com",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "https://www.linkedin.com/company/deloitte/",
+      "company_linkedin_url": "https://www.linkedin.com/company/deloitte/",
+      "executive_candidates": [
+        {
+          "name": "Jason Girzadas",
+          "title": "Chief Executive Officer",
+          "role_category": "ceo",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://www.deloitte.com/us/en/about.html?icid=top_about"
+        },
+        {
+          "name": "David Gerritz",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "Justin Doty",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "Kelly Irreno",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "Matt Huston",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] DELOITTE & TOUCHE LLP\n  website: http://www.deloitte.com (feed recipient_website)\n  company tag: verified vanity=deloitte urn:li:organization:1038 https://www.linkedin.com/company/deloitte/\n  executives:\n    - Jason Girzadas, Chief Executive Officer (website)\n    - David Gerritz, other (sam_poc)\n    - Justin Doty, other (sam_poc)\n    - Kelly Irreno, other (sam_poc)\n    - Matt Huston, other (sam_poc)",
+      "obligation": 1313076.56,
+      "ceiling": null,
+      "naics_code": "541519",
+      "naics_description": "OTHER COMPUTER RELATED SERVICES",
+      "summary": "The Department of the Treasury's Departmental Offices awarded a blanket purchase agreement call to Deloitte & Touche LLP for computer-related services. The award, signed on November 6, 2026, obligates $1,313,076.56 and covers the period from November 8, 2026, through May 7, 2027. The work involves information technology management support services related to cybersecurity and information assurance.\n\nThe award was made through full and open competition. Deloitte & Touche LLP will provide labor-based IT support services under the existing blanket purchase agreement framework.",
+      "set_aside": "",
+      "extent_competed": "FULL AND OPEN COMPETITION",
+      "offers_received": null,
+      "offers_review": "Offers received: n/a (omitted)",
+      "text_linkedin": "@[Deloitte](urn:li:organization:1038)\n\nDELOITTE & TOUCHE LLP was awarded a contract by Department of the Treasury.\n\nThe obligated amount is $1,313,076.56.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 2099CF27F00006. Parent award PIID 20341221A00001.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nThe Department of the Treasury's Departmental Offices awarded a blanket purchase agreement call to Deloitte & Touche LLP for computer-related services. The award, signed on November 6, 2026, obligates $1,313,076.56 and covers the period from November 8, 2026, through May 7, 2027. The work involves information technology management support services related to cybersecurity and information assurance. The award was made through full and open competition. Deloitte & Touche LLP will provide labor-based IT support services under the existing blanket purchase agreement framework.\n\nAward details:\nhttps://pursuitai.net/awards/deloitte-touche-llp-departmental-offices-2099cf27f00006-7adb8d6f?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "DELOITTE & TOUCHE LLP was awarded a contract by Department of the Treasury.\n\nThe obligated amount is $1,313,076.56.\n\nNAICS 541519 (OTHER COMPUTER RELATED SERVICES). PIID 2099CF27F00006. Parent award PIID 20341221A00001.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nThe Department of the Treasury's Departmental Offices awarded a blanket purchase agreement call to Deloitte & Touche LLP for computer-related services. The award, signed on November 6, 2026, obligates $1,313,076.56 and covers the period from November 8, 2026, through May 7, 2027. The work involves information technology management support services related to cybersecurity and information assurance. The award was made through full and open competition. Deloitte & Touche LLP will provide labor-based IT support services under the existing blanket purchase agreement framework.\n\nAward details:\nhttps://pursuitai.net/awards/deloitte-touche-llp-departmental-offices-2099cf27f00006-7adb8d6f?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: Deloitte (urn:li:organization:1038)\nVerified: SAM domain deloitte.com matches LinkedIn website http://www.deloitte.com/ (vanity deloitte, source verified, looked up this run, 2026-12-31T20:16:01.852984+00:00).\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Jason Girzadas, Chief Executive Officer (website)\n- David Gerritz, other (sam_poc)\n- Justin Doty, other (sam_poc)\n- Kelly Irreno, other (sam_poc)\n- Matt Huston, other (sam_poc)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei F9KSDU7L9VP6 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "matched",
+          "reason": "",
+          "source": "verified",
+          "organization_urn": "urn:li:organization:1038",
+          "localized_name": "Deloitte",
+          "vanity_name": "deloitte",
+          "linkedin_website": "http://www.deloitte.com/",
+          "sam_website": "http://www.deloitte.com",
+          "sam_domain": "deloitte.com",
+          "feed_linkedin_url": "https://www.linkedin.com/company/deloitte/",
+          "verified_at": "2026-12-31T20:16:01.852984+00:00",
+          "note": "",
+          "reused": false,
+          "checked": [
+            "deloitte",
+            "deloitte-and-touche-llp",
+            "deloitteandtouchellp",
+            "deloitte-and-touche",
+            "deloitteandtouche",
+            "deloitteand",
+            "deloitte-and"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Jason Girzadas",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.deloitte.com/us/en/about.html?icid=top_about"
+          },
+          {
+            "name": "David Gerritz",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Justin Doty",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Kelly Irreno",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Matt Huston",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Jason Girzadas",
+            "title": "Chief Executive Officer",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://www.deloitte.com/us/en/about.html?icid=top_about"
+          },
+          {
+            "name": "David Gerritz",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Justin Doty",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Kelly Irreno",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Matt Huston",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_deloitte-touche-llp-departmental-offices-2099cf27f00006-7adb8d6f.png",
+      "url": "https://pursuitai.net/awards/deloitte-touche-llp-departmental-offices-2099cf27f00006-7adb8d6f?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "DELOITTE & TOUCHE LLP \u2014 $1,313,076.56 obligated"
+    },
+    {
+      "id": "edd99e46-8329-46c4-958f-0e7e36ba562f",
+      "dedupe_key": "edd99e46-8329-46c4-958f-0e7e36ba562f",
+      "fallback_key": "697DCK27F00027|697DCK22D00002|TRANSPORTATION, DEPARTMENT OF",
+      "generated_unique_award_id": "CONT_AWD_697DCK27F00027_6920_697DCK22D00002_6920",
+      "piid": "697DCK27F00027",
+      "parent_award_piid": "697DCK22D00002",
+      "awarding_agency": "TRANSPORTATION, DEPARTMENT OF",
+      "slug": "microtechnologies-llc-federal-aviation-administration-697dck27f00027-168f38ef",
+      "is_task_order": true,
+      "contract_vehicle": "",
+      "action_date": "2026-11-19",
+      "first_seen_at": "2026-11-19T09:50:47Z",
+      "first_published_at": "2026-11-20T06:43:16.631157Z",
+      "recipient_name": "MICROTECHNOLOGIES LLC",
+      "recipient_uei": "CL69E7KATK59",
+      "recipient_website": "http://www.microtech.net",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "",
+      "company_linkedin_url": "",
+      "executive_candidates": [
+        {
+          "name": "Tony Jimenez",
+          "title": "Founder",
+          "role_category": "founder",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://microtech.net/leadership/"
+        },
+        {
+          "name": "Anthony Jimenez",
+          "title": "CEO",
+          "role_category": "ceo",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        },
+        {
+          "name": "Alexa Cushman",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://microtech.net/leadership/"
+        },
+        {
+          "name": "Chad Cobbs",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://microtech.net/leadership/"
+        },
+        {
+          "name": "Jennifer Berman",
+          "title": "Vice President",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false,
+          "source_url": "https://microtech.net/leadership/"
+        }
+      ],
+      "tagging_summary": "[awards] MICROTECHNOLOGIES LLC\n  website: http://www.microtech.net (feed recipient_website)\n  company tag: plain (no_match)\n  executives:\n    - Tony Jimenez, Founder (website)\n    - Anthony Jimenez, CEO (sam_poc)\n    - Alexa Cushman, Vice President (website)\n    - Chad Cobbs, Vice President (website)\n    - Jennifer Berman, Vice President (website)",
+      "obligation": 1298489.32,
+      "ceiling": 1298489.32,
+      "naics_code": "541512",
+      "naics_description": "COMPUTER SYSTEMS DESIGN SERVICES",
+      "summary": "The Federal Aviation Administration awarded a task order to Microtechnologies LLC for computer systems design services. The task order, valued at approximately $1.3 million, was signed on November 19, 2026, and runs through November 19, 2027. The work involves providing business application software, specifically a data intelligence platform cloud package renewal.\n\nThe task order was competed on a full and open basis. Microtechnologies LLC will deliver the software platform as part of the agency's ongoing technology infrastructure needs.",
+      "set_aside": "",
+      "extent_competed": "FULL AND OPEN COMPETITION",
+      "offers_received": null,
+      "offers_review": "Offers received: n/a (omitted)",
+      "text_linkedin": "MICROTECHNOLOGIES LLC received a task order from TRANSPORTATION, DEPARTMENT OF.\n\nThe obligated amount is $1,298,489.32.\n\nNAICS 541512 (COMPUTER SYSTEMS DESIGN SERVICES). PIID 697DCK27F00027. Parent award PIID 697DCK22D00002.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nThe Federal Aviation Administration awarded a task order to Microtechnologies LLC for computer systems design services. The task order, valued at approximately $1.3 million, was signed on November 19, 2026, and runs through November 19, 2027. The work involves providing business application software, specifically a data intelligence platform cloud package renewal. The task order was competed on a full and open basis. Microtechnologies LLC will deliver the software platform as part of the agency's ongoing technology infrastructure needs.\n\nAward details:\nhttps://pursuitai.net/awards/microtechnologies-llc-federal-aviation-administration-697dck27f00027-168f38ef?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "MICROTECHNOLOGIES LLC received a task order from TRANSPORTATION, DEPARTMENT OF.\n\nThe obligated amount is $1,298,489.32.\n\nNAICS 541512 (COMPUTER SYSTEMS DESIGN SERVICES). PIID 697DCK27F00027. Parent award PIID 697DCK22D00002.\n\nCompetition: FULL AND OPEN COMPETITION.\n\nThe Federal Aviation Administration awarded a task order to Microtechnologies LLC for computer systems design services. The task order, valued at approximately $1.3 million, was signed on November 19, 2026, and runs through November 19, 2027. The work involves providing business application software, specifically a data intelligence platform cloud package renewal. The task order was competed on a full and open basis. Microtechnologies LLC will deliver the software platform as part of the agency's ongoing technology infrastructure needs.\n\nAward details:\nhttps://pursuitai.net/awards/microtechnologies-llc-federal-aviation-administration-697dck27f00027-168f38ef?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: none (no_match). The post uses the plain legal name.\nSAM domain microtech.net.\nChecked vanities: microtechnologies-llc, microtechnologiesllc, microtechnologies.\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Tony Jimenez, Founder (website)\n- Anthony Jimenez, CEO (sam_poc)\n- Alexa Cushman, Vice President (website)\n- Chad Cobbs, Vice President (website)\n- Jennifer Berman, Vice President (website)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei CL69E7KATK59 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "plain",
+          "reason": "no_match",
+          "source": "",
+          "sam_website": "http://www.microtech.net",
+          "sam_domain": "microtech.net",
+          "feed_linkedin_url": "",
+          "checked": [
+            "microtechnologies-llc",
+            "microtechnologiesllc",
+            "microtechnologies"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Tony Jimenez",
+            "title": "Founder",
+            "role_category": "founder",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          },
+          {
+            "name": "Anthony Jimenez",
+            "title": "CEO",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Alexa Cushman",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          },
+          {
+            "name": "Chad Cobbs",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          },
+          {
+            "name": "Jennifer Berman",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Tony Jimenez",
+            "title": "Founder",
+            "role_category": "founder",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          },
+          {
+            "name": "Anthony Jimenez",
+            "title": "CEO",
+            "role_category": "ceo",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          },
+          {
+            "name": "Alexa Cushman",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          },
+          {
+            "name": "Chad Cobbs",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          },
+          {
+            "name": "Jennifer Berman",
+            "title": "Vice President",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false,
+            "source_url": "https://microtech.net/leadership/"
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_microtechnologies-llc-federal-aviation-administration-697dck27f00027-168f38ef.png",
+      "url": "https://pursuitai.net/awards/microtechnologies-llc-federal-aviation-administration-697dck27f00027-168f38ef?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "MICROTECHNOLOGIES LLC \u2014 $1,298,489.32 obligated"
+    },
+    {
+      "id": "79290ff2-91db-44a1-8fa4-aa1aeb533e79",
+      "dedupe_key": "79290ff2-91db-44a1-8fa4-aa1aeb533e79",
+      "fallback_key": "36C10X27K0114|36C10G22D0015|VETERANS AFFAIRS, DEPARTMENT OF",
+      "generated_unique_award_id": "CONT_AWD_36C10X27K0114_3600_36C10G22D0015_3600",
+      "piid": "36C10X27K0114",
+      "parent_award_piid": "36C10G22D0015",
+      "awarding_agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "slug": "provation-software-inc-veterans-affairs-department-of-36c10x27k0114-3bbb58e2",
+      "is_task_order": true,
+      "contract_vehicle": "",
+      "action_date": "2026-11-13",
+      "first_seen_at": "2026-11-13T07:30:58Z",
+      "first_published_at": "2026-11-18T06:43:21.056176Z",
+      "recipient_name": "PROVATION SOFTWARE, INC.",
+      "recipient_uei": "QJRVRHZEULY7",
+      "recipient_website": "http://provationmedical.com",
+      "recipient_website_source": "feed",
+      "recipient_linkedin_url": "https://www.linkedin.com/company/provation-medical/",
+      "company_linkedin_url": "https://www.linkedin.com/company/provation-medical/",
+      "executive_candidates": [
+        {
+          "name": "Ankush Kaul",
+          "title": "President",
+          "role_category": "president",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false
+        },
+        {
+          "name": "Brooke Kellerhouse",
+          "title": "Vice President, Product & Anesthesia",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false
+        },
+        {
+          "name": "Eric Kizewski",
+          "title": "Senior Vice President, Services and Customer Support",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false
+        },
+        {
+          "name": "Linda Buan",
+          "title": "Senior Vice President, Clinical Excellence and Market Engagement",
+          "role_category": "vp",
+          "role": "executive",
+          "linkedin_url": null,
+          "source": "website",
+          "confirmed": false
+        },
+        {
+          "name": "Thomas Monteleone",
+          "title": null,
+          "role_category": "other",
+          "role": "other",
+          "linkedin_url": null,
+          "source": "sam_poc",
+          "confirmed": false
+        }
+      ],
+      "tagging_summary": "[awards] PROVATION SOFTWARE, INC.\n  website: http://provationmedical.com (feed recipient_website)\n  company tag: verified vanity=provation-medical urn:li:organization:30028 https://www.linkedin.com/company/provation-medical/\n  executives:\n    - Ankush Kaul, President (website)\n    - Brooke Kellerhouse, Vice President, Product & Anesthesia (website)\n    - Eric Kizewski, Senior Vice President, Services and Customer Support (website)\n    - Linda Buan, Senior Vice President, Clinical Excellence and Market Engagement (website)\n    - Thomas Monteleone, other (sam_poc)",
+      "obligation": 1254625.42,
+      "ceiling": 1254625.42,
+      "naics_code": "511210",
+      "naics_description": "SOFTWARE PUBLISHERS",
+      "summary": "The Department of Veterans Affairs issued a task order to Provation Software, Inc. for business application software licensing. The order, signed on November 13, 2026, carries an obligation of approximately $1.25 million and was competed under the Simplified Acquisition Procedures.\n\nThe work covers the period of October 2026 and falls under the software publishing industry classification. This task order was placed as part of the department's monthly ordering activity under an existing contract vehicle.",
+      "set_aside": "",
+      "extent_competed": "COMPETED UNDER SAP",
+      "offers_received": null,
+      "offers_review": "Offers received: n/a (omitted)",
+      "text_linkedin": "@[Provation](urn:li:organization:30028)\n\nPROVATION SOFTWARE, INC. received a task order from VETERANS AFFAIRS, DEPARTMENT OF.\n\nThe obligated amount is $1,254,625.42.\n\nNAICS 511210 (SOFTWARE PUBLISHERS). PIID 36C10X27K0114. Parent award PIID 36C10G22D0015.\n\nCompetition: COMPETED UNDER SAP.\n\nThe Department of Veterans Affairs issued a task order to Provation Software, Inc. for business application software licensing. The order, signed on November 13, 2026, carries an obligation of approximately $1.25 million and was competed under the Simplified Acquisition Procedures. The work covers the period of October 2026 and falls under the software publishing industry classification. This task order was placed as part of the department's monthly ordering activity under an existing contract vehicle.\n\nAward details:\nhttps://pursuitai.net/awards/provation-software-inc-veterans-affairs-department-of-36c10x27k0114-3bbb58e2?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "text_linkedin_plain": "PROVATION SOFTWARE, INC. received a task order from VETERANS AFFAIRS, DEPARTMENT OF.\n\nThe obligated amount is $1,254,625.42.\n\nNAICS 511210 (SOFTWARE PUBLISHERS). PIID 36C10X27K0114. Parent award PIID 36C10G22D0015.\n\nCompetition: COMPETED UNDER SAP.\n\nThe Department of Veterans Affairs issued a task order to Provation Software, Inc. for business application software licensing. The order, signed on November 13, 2026, carries an obligation of approximately $1.25 million and was competed under the Simplified Acquisition Procedures. The work covers the period of October 2026 and falls under the software publishing industry classification. This task order was placed as part of the department's monthly ordering activity under an existing contract vehicle.\n\nAward details:\nhttps://pursuitai.net/awards/provation-software-inc-veterans-affairs-department-of-36c10x27k0114-3bbb58e2?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card\n\n#GovCon #FederalContracting #8aCertified",
+      "mention_review": "Company tag: Provation (urn:li:organization:30028)\nVerified: SAM domain provationmedical.com matches LinkedIn website https://www.provationmedical.com (vanity provation-medical, source verified, looked up this run, 2026-12-31T20:16:17.789305+00:00).\nExecutive candidates for a later tagging pass (not written into the API caption):\n- Ankush Kaul, President (website)\n- Brooke Kellerhouse, Vice President, Product & Anesthesia (website)\n- Eric Kizewski, Senior Vice President, Services and Customer Support (website)\n- Linda Buan, Senior Vice President, Clinical Excellence and Market Engagement (website)\n- Thomas Monteleone, other (sam_poc)\nConfirm a person on this branch before approving the run: python engine/mentions.py confirm-person --uei QJRVRHZEULY7 --name \"NAME\" --title \"TITLE\" --profile https://www.linkedin.com/in/VANITY",
+      "mention": {
+        "company": {
+          "status": "matched",
+          "reason": "",
+          "source": "verified",
+          "organization_urn": "urn:li:organization:30028",
+          "localized_name": "Provation",
+          "vanity_name": "provation-medical",
+          "linkedin_website": "https://www.provationmedical.com",
+          "sam_website": "http://provationmedical.com",
+          "sam_domain": "provationmedical.com",
+          "feed_linkedin_url": "https://www.linkedin.com/company/provation-medical/",
+          "verified_at": "2026-12-31T20:16:17.789305+00:00",
+          "note": "",
+          "reused": false,
+          "checked": [
+            "provation-medical",
+            "provation-software-inc",
+            "provationsoftwareinc",
+            "provation-software",
+            "provationsoftware",
+            "provation"
+          ]
+        },
+        "executives": [
+          {
+            "name": "Ankush Kaul",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Brooke Kellerhouse",
+            "title": "Vice President, Product & Anesthesia",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Eric Kizewski",
+            "title": "Senior Vice President, Services and Customer Support",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Linda Buan",
+            "title": "Senior Vice President, Clinical Excellence and Market Engagement",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Thomas Monteleone",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "executive_candidates": [
+          {
+            "name": "Ankush Kaul",
+            "title": "President",
+            "role_category": "president",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Brooke Kellerhouse",
+            "title": "Vice President, Product & Anesthesia",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Eric Kizewski",
+            "title": "Senior Vice President, Services and Customer Support",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Linda Buan",
+            "title": "Senior Vice President, Clinical Excellence and Market Engagement",
+            "role_category": "vp",
+            "role": "executive",
+            "linkedin_url": null,
+            "source": "website",
+            "confirmed": false
+          },
+          {
+            "name": "Thomas Monteleone",
+            "title": null,
+            "role_category": "other",
+            "role": "other",
+            "linkedin_url": null,
+            "source": "sam_poc",
+            "confirmed": false
+          }
+        ],
+        "people": []
+      },
+      "copy_varied": false,
+      "media_linkedin": "assets/cards/award_provation-software-inc-veterans-affairs-department-of-36c10x27k0114-3bbb58e2.png",
+      "url": "https://pursuitai.net/awards/provation-software-inc-veterans-affairs-department-of-36c10x27k0114-3bbb58e2?utm_source=linkedin&utm_medium=organic&utm_campaign=award&utm_content=card",
+      "alt": "PROVATION SOFTWARE, INC. \u2014 $1,254,625.42 obligated"
+    }
+  ]
+}

@@ -57,6 +57,34 @@
       "verified_at": "2026-12-30T19:56:28.434559+00:00",
       "blocked": false,
       "note": ""
+    },
+    "F9KSDU7L9VP6": {
+      "uei": "F9KSDU7L9VP6",
+      "recipient_name": "DELOITTE & TOUCHE LLP",
+      "organization_urn": "urn:li:organization:1038",
+      "localized_name": "Deloitte",
+      "vanity_name": "deloitte",
+      "linkedin_website": "http://www.deloitte.com/",
+      "sam_website": "http://www.deloitte.com",
+      "sam_domain": "deloitte.com",
+      "source": "verified",
+      "verified_at": "2026-12-31T20:16:01.852984+00:00",
+      "blocked": false,
+      "note": ""
+    },
+    "QJRVRHZEULY7": {
+      "uei": "QJRVRHZEULY7",
+      "recipient_name": "PROVATION SOFTWARE, INC.",
+      "organization_urn": "urn:li:organization:30028",
+      "localized_name": "Provation",
+      "vanity_name": "provation-medical",
+      "linkedin_website": "https://www.provationmedical.com",
+      "sam_website": "http://provationmedical.com",
+      "sam_domain": "provationmedical.com",
+      "source": "verified",
+      "verified_at": "2026-12-31T20:16:17.789305+00:00",
+      "blocked": false,
+      "note": ""
     }
   },
   "people": {}
